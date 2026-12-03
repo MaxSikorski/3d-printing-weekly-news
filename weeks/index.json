@@ -1,6 +1,11 @@
 {
     "weeks": [
         {
+            "id": "2026-W49",
+            "date": "2026-12-03",
+            "title": "Bambu P3C, Bambu's Scanner & OrcaSlicer 2.5"
+        },
+        {
             "id": "2026-W47",
             "date": "2026-11-19",
             "title": "Formnext Toolchangers, QIDI Q3D & G-Flex PETG"
