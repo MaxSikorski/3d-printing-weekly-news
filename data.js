@@ -4,6 +4,11 @@
 window.INLINE_DATA = {
     "weeks": [
         {
+            "id": "2026-W49",
+            "date": "2026-12-03",
+            "title": "Bambu P3C, Bambu's Scanner & OrcaSlicer 2.5"
+        },
+        {
             "id": "2026-W47",
             "date": "2026-11-19",
             "title": "Formnext Toolchangers, QIDI Q3D & G-Flex PETG"
@@ -137,6 +142,626 @@ window.INLINE_DATA = {
 };
 
 window.INLINE_WEEKS = {
+    "2026-W49": {
+        "week": "2026-W49",
+        "date": "2026-12-03",
+        "title": "Bambu P3C, Bambu's Scanner & OrcaSlicer 2.5",
+        "subtitle": "This week in 3D printing news",
+        "timerMinutes": 20,
+        "topics": [
+            {
+                "id": "bambu-p3c",
+                "title": "Bambu P3C: A Tool Changer for $1,149",
+                "description": "Bambu put the H3C's tool changer in a cheaper printer, and tool changers now start under $700",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "Bambu P3C: A Tool Changer for $1,149",
+                        "body": "On sale since November 24. The H3C's tool changer in a smaller, cheaper printer.",
+                        "bullets": [
+                            "5 tools in the box, room for 7",
+                            "256 mm cube build volume",
+                            "$1,149 US · €1,149 · £999. Bundles up to $1,699",
+                            "No heated chamber, and you load filament by hand",
+                            "The H3C is still $2,499 with 9 tool slots"
+                        ],
+                        "link": "https://all3dp.com/4/bambu-lab-launches-the-p3c-the-bambu-lab-toolchanger-most-of-you-will-actually-buy/",
+                        "linkLabel": "P3C Launch (All3DP)",
+                        "links": [
+                            {
+                                "label": "Bambu's Announcement (Forum)",
+                                "url": "https://forum.bambulab.com/t/bambu-lab-p3c-is-here-tool-changer-now-standard/263276"
+                            },
+                            {
+                                "label": "P3C Coverage (TechNode)",
+                                "url": "https://technode.com/2026/11/25/bambu-lab-launches-1149-p3c-with-seven-slot-tool-changer/"
+                            }
+                        ]
+                    },
+                    {
+                        "heading": "Tool Changers Under $1,200",
+                        "bullets": [
+                            "Bambu P3C: $1,149, five tools",
+                            "Snapmaker U1: $699 on Snapmaker's store, four tools",
+                            "Flashforge Creator 5 Pro: I've seen it at $599 on sale. Check the price",
+                            "A year ago a tool changer cost thousands"
+                        ],
+                        "link": "https://shop.snapmaker.com/collections/snapmaker-u1",
+                        "linkLabel": "Snapmaker U1",
+                        "links": [
+                            {
+                                "label": "Flashforge Creator 5 Pro",
+                                "url": "https://www.flashforge.com/collections/impact-product-catalog/products/flashforge-creator-5-pro"
+                            }
+                        ]
+                    },
+                    {
+                        "heading": "Creator 5 Pro + zMod: Klipper, Your Way",
+                        "body": "zMod is the open-source Klipper mod I run on my AD5X. Several of us in the meetup run it too. Now it supports the Creator 5 and 5 Pro.",
+                        "bullets": [
+                            "zMod 1.7.7 (November 30): Creator 5 / 5 Pro on stock firmware 2.0.1",
+                            "Pick spool colors right in the slicer when you send a print",
+                            "Same developer added Creator 5 flow calibration to OrcaSlicer 2.5.3",
+                            "Custom firmware can void your warranty. Read the wiki first"
+                        ],
+                        "link": "https://github.com/ghzserg/zmod",
+                        "linkLabel": "zMod on GitHub",
+                        "links": [
+                            {
+                                "label": "zMod 1.7.7 Release Notes",
+                                "url": "https://github.com/ghzserg/zmod/releases/tag/1.7.7"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "bambu-s1",
+                "title": "Bambu S1: Bambu's First 3D Scanner",
+                "description": "A $1,699 wireless handheld scanner that sends scans straight into Bambu Studio",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "Bambu S1: Bambu's First 3D Scanner",
+                        "body": "On sale since November 26. Scan a broken part, fix it, print a new one.",
+                        "bullets": [
+                            "$1,699, wireless handheld with its own touchscreen",
+                            "One click from a scan into Bambu Studio",
+                            "Editing software included, no subscription",
+                            "Windows PC with an Nvidia graphics card only, for now. No Mac",
+                            "New US orders showed \"ship around December 28\""
+                        ],
+                        "link": "https://blog.bambulab.com/easy-in-hand-pro-in-every-scan-bambu-lab-introduces-the-s1-3d-scanner/",
+                        "linkLabel": "Bambu's Announcement",
+                        "links": [
+                            {
+                                "label": "S1 Specs and PC Requirements",
+                                "url": "https://bambulab.com/en/s1/specs"
+                            },
+                            {
+                                "label": "S1 Price Story (All3DP)",
+                                "url": "https://all3dp.com/4/the-bambu-ification-of-3d-scanning-is-here-bambu-labs-s1-costs-1699/"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "orcaslicer-25",
+                "title": "OrcaSlicer 2.5: CAD and Plugins Inside",
+                "description": "The biggest OrcaSlicer update yet: a Design tab for parametric parts, Python plugins, color mixing and more",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "OrcaSlicer 2.5: CAD and Plugins Inside",
+                        "body": "The biggest OrcaSlicer update ever: about 1,300 changes from 180+ people. I've been using it and it's awesome.",
+                        "bullets": [
+                            "Design tab: draw parametric parts right in the slicer",
+                            "Python plugins, installed from the Orca Cloud plugin hub",
+                            "Color mixing: new colors from the filaments you have loaded",
+                            "Texture displacement: real 3D texture on surfaces",
+                            "Belt printers, and IDEX printing 2 to 4 parts at once"
+                        ],
+                        "link": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.0",
+                        "linkLabel": "2.5.0 Release Notes"
+                    },
+                    {
+                        "heading": "Turn On the Design Tab",
+                        "bullets": [
+                            "It's experimental, so it's off by default",
+                            "Preferences → General → Features → turn on the Design tab",
+                            "Restart OrcaSlicer",
+                            "Sketch, extrude, change a number and the part updates",
+                            "Then slice it without leaving the app"
+                        ],
+                        "link": "https://all3dp.com/4/orcaslicer-to-get-plug-ins-color-mixing-and-native-parametric-cad/",
+                        "linkLabel": "Design Tab and Plugins (All3DP)"
+                    },
+                    {
+                        "heading": "Plugins: Try Them, Carefully",
+                        "bullets": [
+                            "Plugins menu → browse the hub → subscribe, and Orca installs it",
+                            "A Permissions tab shows what each plugin can do",
+                            "Online access, launching programs, files outside Orca's folder",
+                            "Orca says it's not a sandbox. Install plugins you trust",
+                            "Example: FilaForge builds filament profiles from open databases"
+                        ],
+                        "link": "https://cloud.orcaslicer.com/app/plugins/plugin-hub",
+                        "linkLabel": "Orca Plugin Hub",
+                        "links": [
+                            {
+                                "label": "Write Your Own Plugin",
+                                "url": "https://www.orcaslicer.com/wiki/plugin_development"
+                            }
+                        ]
+                    },
+                    {
+                        "heading": "Update to 2.5.3 (November 28)",
+                        "bullets": [
+                            "Just viewing a G-code file made later multicolor prints purge several times too much. Fixed",
+                            "Crash fixes on the Calibration tab and Move tool",
+                            "New profiles: Prusa MK4S MMU3, Anycubic Kobra 3 Max V2",
+                            "Flashforge Creator 5 / 5 Pro flow calibration",
+                            "Get it from GitHub or orcaslicer.com only (Quick Tip)"
+                        ],
+                        "link": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.3",
+                        "linkLabel": "2.5.3 Release Notes"
+                    },
+                    {
+                        "heading": "Also Updated: Marlin and OctoPrint",
+                        "bullets": [
+                            "Marlin 2.1.3 (November 26): first stable Marlin in years",
+                            "Input shaping, MMU3 support. FT Motion is still beta",
+                            "Back up your settings first. Z-offset doesn't carry over",
+                            "OctoPrint 2.0 (2.0.2, November 25): plug-in \"connectors\"",
+                            "Klipper and Bambu connectors are still in the works"
+                        ],
+                        "link": "https://github.com/MarlinFirmware/Marlin/releases",
+                        "linkLabel": "Marlin Releases",
+                        "links": [
+                            {
+                                "label": "OctoPrint 2.0 Migration Notes",
+                                "url": "https://docs.octoprint.org/en/dev/plugins/migration_2_0_0.html"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "more-formnext",
+                "title": "More From Formnext",
+                "description": "A printer whose bed tilts so overhangs print without supports, and a phone maker's six-head printer",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "More From Formnext",
+                        "body": "Melta MK1 from Melt3D, a small Czech startup. The bed tilts up to 45°, so overhangs print from the side.",
+                        "bullets": [
+                            "Many overhangs need no supports. Not all of them",
+                            "Built to repair: standard screws, motors and belts. Klipper",
+                            "Pre-production units: €1,299, ship in 6–12 weeks, no door yet",
+                            "Kickstarter planned Q1 2027, under €999",
+                            "Its own non-planar slicer, in alpha, in the browser"
+                        ],
+                        "link": "https://all3dp.com/6/the-end-of-overhangs-melt3d-debuts-a-tilting-bed-printer-at-formnext/",
+                        "linkLabel": "Melta MK1 (All3DP)",
+                        "links": [
+                            {
+                                "label": "Melt3D",
+                                "url": "https://melt3d.eu/"
+                            }
+                        ]
+                    },
+                    {
+                        "heading": "Honor's Six-Head Printer",
+                        "body": "Honor, the phone maker, quietly showed a printer at Formnext.",
+                        "bullets": [
+                            "S01: enclosed, six print heads, 270 mm cube",
+                            "1,000 mm/s on the booth sign",
+                            "Pitched as an \"AI modeling\" printer",
+                            "No price, no web page. Q1 2027 is reported"
+                        ],
+                        "link": "https://all3dp.com/6/smartphone-giant-honor-quietly-shows-six-head-3d-printer-at-formnext/",
+                        "linkLabel": "Honor S01 (All3DP)",
+                        "links": [
+                            {
+                                "label": "Honor S01 (TechNode)",
+                                "url": "https://technode.com/2026/11/23/honor-previews-six-head-3d-printer-as-it-enters-consumer-printing-market/"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "mesa-1",
+                "title": "Mesa 1: Metal Printing on a Desk",
+                "description": "Studio 3e8's $3,500 desktop metal printer with a built-in furnace is live on Kickstarter",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "Mesa 1: Metal Printing on a Desk",
+                        "body": "Studio 3e8 (Somerville, MA) opened its Kickstarter on December 1.",
+                        "bullets": [
+                            "$3,500 early bird. Furnace built in, no lasers, no gas tanks",
+                            "Copper and carbon steel to start, from powder cartridges",
+                            "Parts up to 100 × 100 × 85 mm",
+                            "24–48 hours per part, sintering included",
+                            "Ships end of 2027. Specs are preliminary"
+                        ],
+                        "link": "https://www.kickstarter.com/projects/studio-3e8/mesa-1-metal-3d-printing-on-your-desktop",
+                        "linkLabel": "Mesa 1 on Kickstarter",
+                        "links": [
+                            {
+                                "label": "Mesa 1 (All3DP)",
+                                "url": "https://all3dp.com/4/mesa-1-3d-prints-metal-on-your-desktop-for-3500-no-lasers-no-gas-tanks/"
+                            },
+                            {
+                                "label": "Preliminary Datasheet",
+                                "url": "https://www.studio3e8.com/mesa1-datasheet.pdf"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "pla-microplastics",
+                "title": "PLA Isn't Automatically Harmless",
+                "description": "A peer-reviewed study ground up a PLA print and found it hurt fertility in lab worms",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "PLA Isn't Automatically Harmless",
+                        "body": "St. Mary's University (San Antonio) ground up a 3D-printed PLA part and fed the dust to lab worms.",
+                        "bullets": [
+                            "The worms had fewer offspring",
+                            "Their lifespan didn't change",
+                            "Worms, one dose, in a lab. Not people",
+                            "\"Plant-based\" doesn't mean harmless dust",
+                            "Sanding prints? Wear a mask and vacuum, don't sweep"
+                        ],
+                        "link": "https://www.mdpi.com/2673-4672/6/4/69",
+                        "linkLabel": "The Paper (Pollutants)",
+                        "links": [
+                            {
+                                "label": "The Limits (3D Printing Industry)",
+                                "url": "https://3dprintingindustry.com/news/lab-made-microplastics-may-be-understating-the-risk-pla-study-suggests-257200/"
+                            },
+                            {
+                                "label": "St. Mary's News Release",
+                                "url": "https://www.stmarytx.edu/2026/research-plastics/"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "flsun-trouble",
+                "title": "Is FLSUN in Trouble?",
+                "description": "Fabbaloo reports missing parts, unanswered support and a wage investigation at the delta printer maker",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "Is FLSUN in Trouble?",
+                        "body": "Several of us own FLSUN deltas. Fabbaloo asked \"Has FLSUN Collapsed?\"",
+                        "bullets": [
+                            "Orders arriving without paid-for extras",
+                            "Support emails going unanswered, spare parts hard to find",
+                            "Fabbaloo cites a local unpaid-wages investigation",
+                            "No new printer since the T1 Max (June 2025)",
+                            "No bankruptcy notice. Stock up on spares now"
+                        ],
+                        "link": "https://www.fabbaloo.com/news/has-flsun-collapsed",
+                        "linkLabel": "Has FLSUN Collapsed? (Fabbaloo)"
+                    }
+                ]
+            },
+            {
+                "id": "prusa-five-axis",
+                "title": "A 5-Axis CORE One Mod Is Coming",
+                "description": "Prusa's community manager says a community member will soon release an open-source 5-axis mod for the CORE One",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "A 5-Axis CORE One Mod Is Coming",
+                        "body": "FauxHammer at Formnext, with Tommy, Prusa's community manager. Starts at 18:47.",
+                        "videoUrl": "https://youtu.be/3YUIuy8ucD8?t=1127"
+                    },
+                    {
+                        "heading": "What Tommy Said",
+                        "bullets": [
+                            "He's working with \"one guy from the community\"",
+                            "A 5-axis mod for the CORE One, \"completely open source\"",
+                            "\"Most likely soon.\" No name, no date, no price yet",
+                            "Build it yourself, open files, if it lands like he describes",
+                            "Same interview: Prusa Connect Local, a self-hosted print farm app with extensions"
+                        ],
+                        "link": "https://youtu.be/3YUIuy8ucD8?t=1127",
+                        "linkLabel": "Watch From 18:47 (FauxHammer)"
+                    }
+                ]
+            },
+            {
+                "id": "maker-videos",
+                "title": "Makers: Paper-Fold Art and Air Rockets",
+                "description": "Paragami geometric wall art from start to frame, and printed rockets fired from an air cannon in G-Flex PETG",
+                "type": "video",
+                "slides": [
+                    {
+                        "heading": "Makers: Paper-Fold Art and Air Rockets",
+                        "body": "Factory Of Fun, December 1. A Paragami: 3D-printed geometric wall art, from slicing to assembly to a custom frame.",
+                        "videoUrl": "https://youtu.be/-Pp2x3WXRSY"
+                    },
+                    {
+                        "heading": "Air-Cannon Rockets in G-Flex PETG",
+                        "body": "Germy Ballswell, November 17. Printed rockets launched from an air cannon, now in Polymaker's new G-Flex PETG (we covered it in W47). They go really far.",
+                        "videoUrl": "https://youtu.be/b33k2Exkyow",
+                        "links": [
+                            {
+                                "label": "G-Flex PETG (Last Time)",
+                                "url": "https://maxsikorski.github.io/3d-printing-weekly-news/week.html?week=2026-W47&topic=g-flex-petg"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "from-our-meetup",
+                "title": "From Our Meetup",
+                "description": "Curve Cut has new updates, and Doc's new Sovol SV08 Max is already printing a Tow Mater golf cart front end",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "From Our Meetup",
+                        "body": "Curve Cut, my free browser tool for cutting 3D models along a curve, got some updates.",
+                        "bullets": [
+                            "Assembly view right inside the app",
+                            "Open an exported assembly file again, safely",
+                            "Small fixes: units reset, cut preview",
+                            "Free, runs in your browser, nothing to install"
+                        ],
+                        "link": "https://maxsikorski.github.io/curve-cut/",
+                        "linkLabel": "Try Curve Cut",
+                        "links": [
+                            {
+                                "label": "Curve Cut on GitHub",
+                                "url": "https://github.com/MaxSikorski/curve-cut"
+                            }
+                        ]
+                    },
+                    {
+                        "heading": "Doc's Sovol SV08 Max",
+                        "body": "Doc just got a Sovol SV08 Max, and it's already earning its keep.",
+                        "bullets": [
+                            "First big job: a custom front end for his golf cart",
+                            "Pixar-style Tow Mater",
+                            "Big printer, big parts, fewer seams"
+                        ],
+                        "link": "https://www.sovol3d.com/products/sovol-sv08-max-3d-printer",
+                        "linkLabel": "Sovol SV08 Max"
+                    }
+                ]
+            },
+            {
+                "id": "most-liked",
+                "title": "Your Favorite Last Week: Perforated Prints",
+                "description": "One heart last week, and it went to Rau Studio's peel-off perforated prints",
+                "type": "tool",
+                "slides": [
+                    {
+                        "heading": "Your Favorite Last Week: Perforated Prints",
+                        "body": "One heart last week, and it went to Perforated Prints: Peel Off the Top.",
+                        "bullets": [
+                            "Tap the heart on any topic. It tells me what to cover more of"
+                        ],
+                        "link": "https://maxsikorski.github.io/3d-printing-weekly-news/week.html?week=2026-W47&topic=perforated-prints",
+                        "linkLabel": "Last Week's Slide"
+                    }
+                ]
+            },
+            {
+                "id": "robotics-corner",
+                "title": "Robotics Corner: A Hand You Can Print",
+                "description": "NJIT's PHD-Hand: a 15-servo printed humanoid hand, under $650 in parts",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "Robotics Corner: A Hand You Can Print",
+                        "bullets": [
+                            "PHD-Hand from NJIT: five fingers, three servo-driven joints in each, 15 in all",
+                            "Printed in TPU and PETG on a budget FFF printer, about 200 mm long and 570 g",
+                            "Rods and linkages instead of tendons, so there are no cables to re-tension",
+                            "Did all 33 standard human grasp types, including turning a screwdriver"
+                        ],
+                        "link": "https://phd-hand.github.io/",
+                        "linkLabel": "PHD-Hand project page"
+                    },
+                    {
+                        "heading": "What It Costs, and When You Can Build One",
+                        "bullets": [
+                            "Under $650 in parts, servos and controller included, the lead author says",
+                            "One Pololu Mini Maestro board drives all 15 hobby servos",
+                            "Files and code coming in about a month: CERN-OHL-P v2 hardware, MIT software",
+                            "Not there yet: no touch sensing, and grip force hasn't been measured"
+                        ],
+                        "link": "https://www.humanoidsdaily.com/news/njit-phd-hand-3d-printed-linkage-driven-humanoid-hand",
+                        "linkLabel": "Humanoids Daily"
+                    }
+                ]
+            },
+            {
+                "id": "ai-corner",
+                "title": "AI Corner: Prusa in Your AI Chat",
+                "description": "Prusa's official MCP server lets Claude or ChatGPT find, slice and start a print, plus more AI tools for makers",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "AI Corner: Prusa in Your AI Chat",
+                        "body": "Prusa now runs an official, free MCP server (in beta). Connect Claude, ChatGPT, Gemini or any MCP client, sign in with your Prusa account, and the assistant can search Printables, slice in EasyPrint with your printer's profile, check the loaded filament, upload to Prusa Connect and start the print. Then it watches progress and the latest camera picture. It can also pause, resume or cancel jobs, answer from Prusa's manuals and find spare parts for your printers.",
+                        "link": "https://www.prusa3d.com/p/prusa-mcp/",
+                        "linkLabel": "Prusa MCP"
+                    },
+                    {
+                        "heading": "Prusa MCP: Setup and Guardrails",
+                        "bullets": [
+                            "One server URL: mcp.prusa3d.com/mcp, with OAuth sign-in and no API keys",
+                            "Claude Code: claude mcp add --transport http --scope user prusa https://mcp.prusa3d.com/mcp",
+                            "Every request runs as you, with your Prusa Connect permissions",
+                            "A chosen set of actions, not the whole Prusa API",
+                            "Keep the assistant on ask-before-acting, and check the bed is clear",
+                            "Cloud-based: printers must be in Prusa Connect"
+                        ],
+                        "link": "https://www.prusa3d.com/p/prusa-mcp/prusa-mcp-terms-and-conditions-2026-11-01/",
+                        "linkLabel": "Prusa MCP terms"
+                    },
+                    {
+                        "heading": "Meshy Agent Desktop: One Sentence to a Toy That Moves",
+                        "bullets": [
+                            "Describe the object, add a reference image if you have one",
+                            "Meshy generates the look; for parts that move or fit, the agent writes Blender code and builds them to the millimetre, with an assembly guide",
+                            "Then it sets up your slicer: reads your printer and filament, splits parts to fit, matches colours, sorts plates, picks layer height, walls, infill and supports",
+                            "It stops and asks before anything goes to the printer",
+                            "Meshy's demo: a pelican riding a bike, 45 parts on six plates, legs pedal when the wheel turns",
+                            "Open beta for Apple-silicon Macs (Windows coming); needs Blender and a Meshy account; 200 free desktop credits"
+                        ],
+                        "link": "https://www.prnewswire.com/news-releases/from-one-sentence-to-a-3d-printed-toy-that-moves-meshys-new-desktop-ai-agent-builds-printable-models-and-sets-up-the-print-302952445.html",
+                        "linkLabel": "Meshy announcement"
+                    },
+                    {
+                        "heading": "The Cyber Arm: Talk to a $50 Printed Robot Arm",
+                        "bullets": [
+                            "Built from Bambu Lab CyberBrick electronics and the MakerWorld Robotic Arm - CyberBrick model, with a better two- or three-finger gripper",
+                            "A Python driver on your PC talks through the CyberBrick remote, so the arm stays wireless",
+                            "An OpenClaw plugin gives an AI agent nine arm tools: \"turn left a bit and open the claw\", \"wave!\"",
+                            "Stock firmware and the stick remote still work",
+                            "No position sensors on the claw or base: it tracks them by timing after calibration",
+                            "About $50 in parts (Hackster); open source, MIT, by Tipflow"
+                        ],
+                        "link": "https://github.com/bekindpleaserewind/cyberarm",
+                        "linkLabel": "Cyber Arm on GitHub"
+                    }
+                ]
+            },
+            {
+                "id": "builder-spotlight",
+                "title": "Builder Spotlight: OpenFlaps",
+                "description": "Ivan Marchand's open-source, 3D-printed split-flap display, with a web page and a Claude connector to set what it says",
+                "type": "tool",
+                "slides": [
+                    {
+                        "heading": "Builder Spotlight: OpenFlaps",
+                        "body": "Ivan Builds Things. The clacking train-station sign, printed at home and open source.",
+                        "videoUrl": "https://youtu.be/RAdpgOrNJik"
+                    },
+                    {
+                        "heading": "How OpenFlaps Works",
+                        "bullets": [
+                            "Each letter: 45 printed flaps, a small stepper motor, its own tiny board",
+                            "Letters come in blocks of four and chain together",
+                            "A Pico W serves a web page: clock, weather, text, reminders",
+                            "An MCP server lets Claude write to the sign from a chat",
+                            "Try one letter in your browser first: a live simulator",
+                            "Free: models CC BY-SA, code and boards MIT. Hackaday, Nov 26"
+                        ],
+                        "link": "https://github.com/ivan-marchand/openflaps",
+                        "linkLabel": "OpenFlaps on GitHub",
+                        "links": [
+                            {
+                                "label": "Try the Simulator",
+                                "url": "https://ivan-marchand.github.io/openflaps/firmware/attiny84/sim/web/"
+                            },
+                            {
+                                "label": "Hardware Kit: STLs, Guides, PCBs",
+                                "url": "https://github.com/ivan-marchand/openflaps/releases/latest"
+                            },
+                            {
+                                "label": "Hackaday's Write-Up",
+                                "url": "https://hackaday.com/2026/11/26/another-split-flap-display-you-can-print-yourself/"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "more-links",
+                "title": "More From This Week",
+                "description": "Links from my notes and Grok Bot's research that didn't get a slide of their own",
+                "type": "text",
+                "slides": [
+                    {
+                        "heading": "More From This Week",
+                        "body": "Two weeks of links from my notes and Grok Bot's daily research. Browse them in the archive after the meetup.",
+                        "link": "https://3dprintingindustry.com/news/review-can-a-3499-printer-deliver-real-continuous-fibre-composites-testing-the-fibreseeker-3-256994/",
+                        "linkLabel": "FibreSeeker 3 Review: Continuous Carbon Fiber, $3,499",
+                        "links": [
+                            {
+                                "label": "Toona: Third-Party Filaments Into Your Slicer",
+                                "url": "https://github.com/dmellok/toona"
+                            },
+                            {
+                                "label": "DabbleCAD: Free, Offline Tinkercad-Style CAD",
+                                "url": "https://github.com/DJMcNewgent/DabbleCAD"
+                            },
+                            {
+                                "label": "Are AI-Made 3D Models Printable? (Voyager)",
+                                "url": "https://voyager.so/blog/ai-stl-generator"
+                            },
+                            {
+                                "label": "3D Systems: $9M Order for Big SLA Printers",
+                                "url": "https://www.globenewswire.com/news-release/2026/11/30/3411844/8852/en/3d-systems-announces-9-million-order-for-large-frame-sla-825-dual-laser-printing-systems.html"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "quick-tip",
+                "title": "Quick Tip: Get Slicers From the Real Site",
+                "description": "Fake slicer download sites are serving malware. Here's where the real downloads live",
+                "type": "text",
+                "slides": [
+                    {
+                        "heading": "Quick Tip: Get Slicers From the Real Site",
+                        "body": "Fake download sites copy the real slicer pages. One report says they're handing out a password stealer.",
+                        "bullets": [
+                            "OrcaSlicer: orcaslicer.com or its GitHub. orcaslicer.net, .co and orca-slicer.com are fakes",
+                            "Bambu Studio: bambulab.com or Bambu's GitHub",
+                            "PrusaSlicer: prusa3d.com or Prusa's GitHub",
+                            "An installer that comes as an .iso file? Don't run it",
+                            "Search ads can point to fakes. Type the address yourself"
+                        ],
+                        "link": "https://github.com/OrcaSlicer/OrcaSlicer",
+                        "linkLabel": "OrcaSlicer's Official GitHub",
+                        "links": [
+                            {
+                                "label": "The Malware Report (Tuxxin on X)",
+                                "url": "https://x.com/Tuxxin/status/2126665969292484799"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "community-news",
+                "title": "Community News & Topics",
+                "description": "Share what you're interested in talking about, and get the daily brief",
+                "type": "text",
+                "slides": [
+                    {
+                        "heading": "Next Week's Meetup",
+                        "body": "Find something you're interested in talking about? Share it here and we'll cover it in next week's meetup!",
+                        "link": "https://github.com/MaxSikorski/3d-printing-weekly-news/issues",
+                        "linkLabel": "Submit a Topic"
+                    },
+                    {
+                        "heading": "Get ARC Today",
+                        "body": "New: ARC Today, from the Additive and Robotics Club. 3D printing, robotics and AI news every day: all the links we find between meetups on YouTube, X, Reddit and GitHub, in one place. Free. Scan to subscribe.",
+                        "link": "https://arctoday.substack.com/subscribe",
+                        "linkLabel": "arctoday.substack.com"
+                    }
+                ]
+            }
+        ]
+    },
     "2026-W47": {
         "week": "2026-W47",
         "date": "2026-11-19",

@@ -89,10 +89,14 @@ window.SITE_CONFIG = {
 };
 
 // Seasonal dressing (Max, 2026-10-08: full colour is the sanctioned exception to monochrome). Homepage only;
-// `seasonal-leaves.js` decides by date whether it's leaf season (Sep 22 – Nov 20) and does nothing otherwise.
+// Each script decides by date whether it's its season and does nothing otherwise:
+//   `seasonal-leaves.js` Sep 22 – Nov 20 (?leaves forces it) · `holiday-snow.js` Nov 21 – Jan 6 (?snow forces it; snowmen, lights, Santa).
 // Loaded from here so the engine files stay byte-identical with the sister site.
 (function () {
     if (!/(^|\/)(index\.html)?$/.test(location.pathname)) return;
-    var s = document.createElement('script'); s.src = 'seasonal-leaves.js'; s.defer = true;
-    document.head.appendChild(s);
+    window.SEASONAL_SNOW_HOME = true;
+    ['seasonal-leaves.js', 'holiday-snow.js'].forEach(function (src) {
+        var s = document.createElement('script'); s.src = src; s.defer = true;
+        document.head.appendChild(s);
+    });
 })();
