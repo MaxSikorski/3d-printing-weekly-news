@@ -1,6 +1,11 @@
 {
     "weeks": [
         {
+            "id": "2026-W50",
+            "date": "2026-12-10",
+            "title": "SnowPod Metal Printing, the Big INDX Ships & TPU Armor"
+        },
+        {
             "id": "2026-W49",
             "date": "2026-12-03",
             "title": "Bambu P3C, Bambu's Scanner & OrcaSlicer 2.5"
