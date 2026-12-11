@@ -4,6 +4,11 @@
 window.INLINE_DATA = {
     "weeks": [
         {
+            "id": "2026-W50",
+            "date": "2026-12-10",
+            "title": "SnowPod Metal Printing, the Big INDX Ships & TPU Armor"
+        },
+        {
             "id": "2026-W49",
             "date": "2026-12-03",
             "title": "Bambu P3C, Bambu's Scanner & OrcaSlicer 2.5"
@@ -142,6 +147,534 @@ window.INLINE_DATA = {
 };
 
 window.INLINE_WEEKS = {
+    "2026-W50": {
+        "week": "2026-W50",
+        "date": "2026-12-10",
+        "title": "SnowPod Metal Printing, the Big INDX Ships & TPU Armor",
+        "subtitle": "This week in 3D printing news",
+        "timerMinutes": 20,
+        "topics": [
+            {
+                "id": "snowpod",
+                "title": "SnowPod: Metal Printing for $5,299",
+                "description": "SnowX's desktop steel printer passed $9M on Kickstarter in two days. Mesa 1 is still short of its goal",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "SnowPod: Metal Printing for $5,299",
+                        "imageUrl": "photos/w50-snowx-snowpod.jpg",
+                        "bullets": [
+                            "Kickstarter since December 8: 1,451 backers, about US$9.2M",
+                            "$5,299 early price, $9,299 retail. Prints 316L and 17-4PH steel",
+                            "Delivery estimated July 2027. It's a Kickstarter: expect delays"
+                        ],
+                        "link": "https://3dprintingindustry.com/news/snowxs-snowpod-crosses-7m-on-kickstarter-in-24-hours-bringing-metal-3d-printing-to-the-desktop-290140/",
+                        "linkLabel": "SnowPod Crosses $7M (3DPI)"
+                    },
+                    {
+                        "heading": "Mesa 1: Still Short of Its Goal",
+                        "body": "Studio 3e8's desktop metal printer (we covered it last week) is on Kickstarter too.",
+                        "bullets": [
+                            "79 backers, $245,547 pledged so far",
+                            "Not funded yet",
+                            "Two desktop metal printers on Kickstarter at once. A year ago there were none"
+                        ],
+                        "link": "https://www.kickstarter.com/projects/studio-3e8/mesa-1-metal-3d-printing-on-your-desktop",
+                        "linkLabel": "Mesa 1 on Kickstarter",
+                        "links": [
+                            {
+                                "label": "Mesa 1 (Last Week)",
+                                "url": "https://maxsikorski.github.io/3d-printing-weekly-news/week.html?week=2026-W49&topic=mesa-1"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "prusa-week",
+                "title": "Prusa: The Big INDX Ships",
+                "description": "The CORE One L+ INDX toolchanger is shipping, plus the Printables Awards, a $32 metal toy printer and a glow-in-the-dark limited edition",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "Prusa: The Big INDX Ships",
+                        "body": "The assembled CORE One L+ INDX started shipping December 4.",
+                        "bullets": [
+                            "Prusa's large toolchanger: 4 or 8 tools",
+                            "298 × 275 × 330 mm build volume",
+                            "8-tool version: $2,767.60 in the US",
+                            "Order now and it ships after January 18",
+                            "Firmware 9.1.0: filament autoload now works from every tool"
+                        ],
+                        "link": "https://x.com/Prusa3D/status/2128861759893110868",
+                        "linkLabel": "Prusa: Shipping Starts Today",
+                        "links": [
+                            {
+                                "label": "CORE One L+ INDX (8 Tools)",
+                                "url": "https://www.prusa3d.com/product/prusa-core-one-l-indx-8-tool/"
+                            },
+                            {
+                                "label": "Firmware 9.1.0",
+                                "url": "https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v9.1.0"
+                            }
+                        ]
+                    },
+                    {
+                        "heading": "More From Prusa This Week",
+                        "bullets": [
+                            "Printables Awards 2026: over $18,500 and eight printers. Nominate free models until January 11",
+                            "A metal construction-toy CORE One+: 222 pieces, $32.40. A raffle prize?",
+                            "Prusament PLA Ultraglow Orange: 250 spools worldwide, $86.99",
+                            "Decor sheet design contest: win a $500 voucher, until January 15"
+                        ],
+                        "link": "https://blog.prusa3d.com/printables-awards-2026-celebrating-the-best-in-3d-printable-design/",
+                        "linkLabel": "Printables Awards 2026",
+                        "links": [
+                            {
+                                "label": "Merkur CORE One+ Toy Kit",
+                                "url": "https://www.prusa3d.com/product/merkur-prusa-core-one-assembly-kit/"
+                            },
+                            {
+                                "label": "Ultraglow Orange LE",
+                                "url": "https://blog.prusa3d.com/prusament-pla-ultraglow-orange-le-2026-a-glowing-birthday-edition-to-celebrate-our-8th-anniversary/"
+                            },
+                            {
+                                "label": "Decor Sheet Contest",
+                                "url": "https://blog.prusa3d.com/the-decor-sheet-contest-choose-the-next-design-and-win-a-usd-500-voucher/"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "bambu-week",
+                "title": "Bambu: A P2 SE and a Palette Contest",
+                "description": "An unannounced P2 SE at the FCC, the #PrintYourPalette contest, and AnyPrintCut for the laser",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "Bambu: A P2 SE and a Palette Contest",
+                        "bullets": [
+                            "A \"P2SE\" printer passed the FCC on December 2: dual-band Wi-Fi, nothing else yet",
+                            "No specs, price or date. Photos stay confidential until May 2027",
+                            "Thinking about a P2S? Maybe wait a little",
+                            "#PrintYourPalette opens today: three colours or more, a P3C Combo to win",
+                            "Laser beta firmware: AnyPrintCut, through the Bambu Handy beta"
+                        ],
+                        "link": "https://1023jack.com/3d-printing/fcc-filing-reveals-bambu-lab-p2-se-printer/",
+                        "linkLabel": "P2 SE at the FCC",
+                        "links": [
+                            {
+                                "label": "The FCC Filing",
+                                "url": "https://fccid.io/2A6J8PF009S"
+                            },
+                            {
+                                "label": "#PrintYourPalette (Bambu on X)",
+                                "url": "https://x.com/BambulabGlobal/status/2128474420159074798"
+                            },
+                            {
+                                "label": "Laser Beta Firmware (Forum)",
+                                "url": "https://forum.bambulab.com/t/r1-firmware-v01-01-00-44-now-in-public-beta/263757"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "kickstarter-check-in",
+                "title": "Kickstarter Check-In",
+                "description": "InfiMech MX and Co Print Quadro close funded, and Mirdain One takes deposits on a printer that clears its own bed",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "Kickstarter Check-In",
+                        "bullets": [
+                            "InfiMech MX closed today, funded: 3,250 backers, about US$2.5M",
+                            "MX: 6 toolheads, $299 early bird. MX Pro: 8 toolheads, heated chamber, $549",
+                            "Co Print Quadro ended December 7: 848 backers, £494,937",
+                            "Quadro: four heads that print at the same time, $899 planned retail"
+                        ],
+                        "link": "https://www.kickstarter.com/projects/infimech-mx-series/infimech-mx-3d-printer-8x-more-efficiency-8x-less-waste",
+                        "linkLabel": "InfiMech MX on Kickstarter",
+                        "links": [
+                            {
+                                "label": "Co Print Quadro on Kickstarter",
+                                "url": "https://www.kickstarter.com/projects/coprint3d/co-print-quadro-independent-4-toolhead-color-3d-printer"
+                            }
+                        ]
+                    },
+                    {
+                        "heading": "Mirdain One: A Printer That Runs Itself",
+                        "body": "A US-built printer from a Y Combinator startup. Deposits opened December 3.",
+                        "imageUrl": "photos/w50-mirdain-one.jpg",
+                        "bullets": [
+                            "Slices, watches every layer, clears the bed, starts the next job",
+                            "300 mm cube build volume",
+                            "About $3,000; $200 refundable deposit. Ships by March 2027"
+                        ],
+                        "link": "https://mirdainsystems.com/one/",
+                        "linkLabel": "Mirdain One"
+                    }
+                ]
+            },
+            {
+                "id": "u1-seven-heads",
+                "title": "A Snapmaker U1 With Seven Toolheads",
+                "description": "A maker got the four-tool U1 cycling seven heads, and Snapmaker is giving away $30,000 to U1 owners",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "A Snapmaker U1 With Seven Toolheads",
+                        "bullets": [
+                            "\"U1 Second Row\": the U1 normally holds four tools. This one cycles through seven",
+                            "First test print on video, December 8",
+                            "Proof of concept: README and videos only, no files yet",
+                            "Snapmaker's U1 owner giveaway: $30,000 in prizes, runs to January 11"
+                        ],
+                        "link": "https://github.com/AnneCaitlyn/u1-second-row",
+                        "linkLabel": "U1 Second Row on GitHub",
+                        "links": [
+                            {
+                                "label": "Snapmaker's U1 Giveaway",
+                                "url": "https://www.snapmaker.com/200k-u1-3d-printers-milestone"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "free-software",
+                "title": "Free Software: FreeCAD, Sculta & More",
+                "description": "FreeCAD 26.3, Sculta (a 3D modeling engine under 2 MB) and non-planar printing for OrcaSlicer and the browser",
+                "type": "tool",
+                "slides": [
+                    {
+                        "heading": "Free Software: FreeCAD, Sculta & More",
+                        "body": "FreeCAD 26.3 came out December 3.",
+                        "bullets": [
+                            "New numbering: three releases a year. 26.3 follows 1.1",
+                            "Edit several documents at once",
+                            "Recomputes in the background, adds mass properties",
+                            "Upgrading? Start with a fresh config"
+                        ],
+                        "link": "https://github.com/FreeCAD/FreeCAD/releases/tag/26.3",
+                        "linkLabel": "FreeCAD 26.3"
+                    },
+                    {
+                        "heading": "Sculta: 3D Modeling in Under 2 MB",
+                        "imageUrl": "photos/w50-sculta.jpg",
+                        "bullets": [
+                            "A 3D modeling engine written in Rust, built for AI agents",
+                            "Under 2 MB, against Blender's 953 MB (their numbers)",
+                            "Short scripts: box | bevel | shell | cut. Exports STL, 3MF and STEP",
+                            "17,000 GitHub stars in 8 days. Free, GPL-3.0"
+                        ],
+                        "link": "https://github.com/wrong-nebula/sculta",
+                        "linkLabel": "Sculta on GitHub"
+                    },
+                    {
+                        "heading": "Non-Planar Printing, Free",
+                        "bullets": [
+                            "A one-file plugin for stock OrcaSlicer 2.5: curved tops, tilted layers, wavy layers",
+                            "Checks your print head's clearance. Has an A1 guide. Experimental",
+                            "sliceup: in your browser, one continuous strand for lamp shades and vases",
+                            "sliceup confirmed on A1, A1 mini and RatRig"
+                        ],
+                        "link": "https://github.com/AnteDfff5/Non-Planar-Orca-Slicer-Plugin",
+                        "linkLabel": "Non-Planar OrcaSlicer Plugin",
+                        "links": [
+                            {
+                                "label": "sliceup",
+                                "url": "https://sliceup.xyz"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "maker-videos",
+                "title": "Makers: Spools, Filament, TPU Armor",
+                "description": "Vacuum filament boxes, a desktop filament maker with a shredder, flexible TPU cosplay armor you can paint, and a machine that designs workshop bins",
+                "type": "video",
+                "slides": [
+                    {
+                        "heading": "Makers: Spools, Filament, TPU Armor",
+                        "body": "MarsWork Stackube: vacuum-sealed filament boxes. I'm designing my own version.",
+                        "videoUrl": "https://youtu.be/f9LtmfKjWgg"
+                    },
+                    {
+                        "heading": "How the Stackube Works",
+                        "bullets": [
+                            "One spool per box, stack them or line them up",
+                            "A magnetic hand pump pulls a vacuum and stops on its own",
+                            "Bluetooth humidity sensor in each box, tracked in an app",
+                            "Feed the printer straight from the sealed box",
+                            "Kickstarter in January. $5 deposit: 6 boxes for $159.99"
+                        ],
+                        "link": "https://marswork3d.com/pages/stackube-filament-storage",
+                        "linkLabel": "MarsWork Stackube"
+                    },
+                    {
+                        "heading": "Make Your Own Filament",
+                        "body": "3DPANY-BLE, December 7. Shred failed prints into new filament: $689, about 300 g an hour.",
+                        "videoUrl": "https://youtu.be/N8icZDJ2IL0?t=35"
+                    },
+                    {
+                        "heading": "Flexible Cosplay Armor in Foaming TPU",
+                        "body": "Galactic Armory, December 7. Foaming TPU armor that bends, and how to paint it.",
+                        "videoUrl": "https://youtu.be/S4QBWXXOAKg"
+                    },
+                    {
+                        "heading": "Printing and Painting Foaming TPU",
+                        "bullets": [
+                            "Siraya Tech Flex TPU Air won. Hotter prints foam more and come out softer",
+                            "Direct drive, dry filament, no retraction, flow 0.5, 2 walls, 7% gyroid",
+                            "Fill gaps with flexible filler and flexible modeling paste, then sand",
+                            "Prime with Siraya Aegis, a flexible coating. Thin acrylics, then Aegis again",
+                            "Regular spray paint wrinkles when the armor bends"
+                        ],
+                        "link": "https://youtu.be/S4QBWXXOAKg?t=1046",
+                        "linkLabel": "Jump to the Painting (17:26)"
+                    },
+                    {
+                        "heading": "PICARD: A Machine That Designs Your Bins",
+                        "body": "Hands On Katie, December 7. Cameras measure a part, then it designs the bin or enclosure.",
+                        "videoUrl": "https://youtu.be/kmXidcToMMw?t=613"
+                    }
+                ]
+            },
+            {
+                "id": "most-liked",
+                "title": "Your Favorite Last Week: A Five-Way Tie",
+                "description": "Five topics got one heart each last week",
+                "type": "text",
+                "slides": [
+                    {
+                        "heading": "Your Favorite Last Week: A Five-Way Tie",
+                        "body": "Five hearts last week, one each for five topics.",
+                        "bullets": [
+                            "OrcaSlicer 2.5: CAD and plugins inside",
+                            "Mesa 1: metal printing on a desk (back this week)",
+                            "Makers: paper-fold art and air rockets",
+                            "From Our Meetup",
+                            "Robotics Corner: a hand you can print",
+                            "Tap the heart on any topic. It tells me what to cover more of"
+                        ],
+                        "link": "https://maxsikorski.github.io/3d-printing-weekly-news/week.html?week=2026-W49",
+                        "linkLabel": "Last Week's Deck"
+                    }
+                ]
+            },
+            {
+                "id": "robotics-corner",
+                "title": "Robotics Corner: A Robot Arm That Prints",
+                "description": "A 6-axis arm printing curved overhangs with no supports, SO-101 arms that teach themselves, and printed tornado drones",
+                "type": "video",
+                "slides": [
+                    {
+                        "heading": "Robotics Corner: A Robot Arm That Prints",
+                        "body": "Alpaca Engineering, December 9. Someone else's build, and what I'm building toward with my arms.",
+                        "videoUrl": "https://youtu.be/AGNG7WiC6ds"
+                    },
+                    {
+                        "heading": "SO-101 Arms That Learn",
+                        "bullets": [
+                            "An SO-101 teaches itself to aim its camera in about an hour. No simulator, about 950 lines",
+                            "SO Claus: talk to an SO-101. A voice agent runs 13 small skills. Hackathon winner",
+                            "brickd: an SO-101 sorts Duplo bricks by voice, all on one laptop",
+                            "RoboColosseum: 26,472 real robot runs, failures included. 93% didn't finish"
+                        ],
+                        "link": "https://github.com/bramgrooten/hello-robot-rl",
+                        "linkLabel": "hello-robot-rl on GitHub",
+                        "links": [
+                            {
+                                "label": "PancakeSlicer (Same Maker)",
+                                "url": "https://github.com/zimengxiong/pancakeslicer"
+                            },
+                            {
+                                "label": "SO Claus",
+                                "url": "https://github.com/FerdinandoConte/so101-voice-manipulation"
+                            },
+                            {
+                                "label": "brickd",
+                                "url": "https://github.com/peter-schaefer-robotics/brickd"
+                            },
+                            {
+                                "label": "RoboColosseum-25K",
+                                "url": "https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K"
+                            }
+                        ]
+                    },
+                    {
+                        "heading": "Printed Tornado Drones",
+                        "body": "Bambu Lab, December 9. OTUS prints most of its tornado-chasing drones.",
+                        "videoUrl": "https://youtu.be/WB81kN_M5qI"
+                    }
+                ]
+            },
+            {
+                "id": "ai-corner",
+                "title": "AI Corner: Photos and Words to 3D",
+                "description": "Design parts from your phone with nurb, turn a photo into editable CAD with Code Any Shape, and BLIP-3D's open text-to-3D model",
+                "type": "tool",
+                "slides": [
+                    {
+                        "heading": "AI Corner: Photos and Words to 3D",
+                        "bullets": [
+                            "nurb: free iPhone and iPad app. Describe or photograph a part; your Mac's AI designs it",
+                            "Code Any Shape: one photo becomes an editable 3D program. Change a number, the holes resize",
+                            "BLIP-3D from Salesforce: open text-, photo- and multi-photo-to-3D. Non-commercial licence",
+                            "Code Any Shape needs a 16 GB graphics card. BLIP-3D has a free online demo"
+                        ],
+                        "link": "https://nurb.app/ios",
+                        "linkLabel": "nurb for iPhone",
+                        "links": [
+                            {
+                                "label": "Code Any Shape",
+                                "url": "https://github.com/dyfcalid/code-any-shape"
+                            },
+                            {
+                                "label": "BLIP-3D",
+                                "url": "https://github.com/SalesforceAIResearch/BLIP-3D"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "builder-spotlight",
+                "title": "Builder Spotlight: Faradaic",
+                "description": "Johnson Che's four-tool Voron prints a part, then electroplates copper circuit traces onto it",
+                "type": "tool",
+                "slides": [
+                    {
+                        "heading": "Builder Spotlight: Faradaic",
+                        "body": "Johnson Che's four-tool Voron prints a part, then plates copper circuits onto it.",
+                        "imageUrl": "photos/w50-faradaic-voron.jpg",
+                        "link": "https://faradaic-printer.netlify.app/",
+                        "linkLabel": "The Faradaic Project"
+                    },
+                    {
+                        "heading": "How Faradaic Works",
+                        "imageUrl": "photos/w50-faradaic-circuits.jpg",
+                        "bullets": [
+                            "Tool 1 prints PLA. Tool 2 airbrushes graphite paint where the traces go",
+                            "Tool 3 drips copper sulphate. Tool 4 electroplates copper onto the graphite",
+                            "Plating cuts trace resistance about in half",
+                            "Early and rough, no files yet. On Hackaday today"
+                        ],
+                        "link": "https://hackaday.com/2026/12/10/faradaic-printer-extrudes-electroplates/",
+                        "linkLabel": "Hackaday's Write-Up"
+                    }
+                ]
+            },
+            {
+                "id": "secret-santa",
+                "title": "Secret Santa: Show and Tell Next Thursday",
+                "description": "Gifts are on the way. Show and tell is Thursday, December 17, at 8 PM",
+                "type": "text",
+                "slides": [
+                    {
+                        "heading": "Secret Santa: Show and Tell Next Thursday",
+                        "body": "Gifts are already on the way. Show and tell is next Thursday, December 17, at 8 PM EST.",
+                        "bullets": [
+                            "Haven't shipped yet? Please send it this week",
+                            "Got yours? Hold it for show and tell, or open it on camera",
+                            "Bring your gift, and the print you made for your match"
+                        ],
+                        "link": "https://maxsikorski.github.io/3d-printing-weekly-news/secret-santa.html",
+                        "linkLabel": "Secret Santa Page"
+                    }
+                ]
+            },
+            {
+                "id": "more-links",
+                "title": "More From This Week",
+                "description": "Links from my notes and Grok Bot's research that didn't get a slide of their own",
+                "type": "text",
+                "slides": [
+                    {
+                        "heading": "More From This Week",
+                        "body": "More links from my notes and Grok Bot's daily research. Browse them in the archive after the meetup.",
+                        "link": "https://3dprint.com/338294/lego-adds-another-3d-printed-part-to-its-new-clock-tower-set/",
+                        "linkLabel": "LEGO's Clock Tower Has a 3D-Printed Gearbox",
+                        "links": [
+                            {
+                                "label": "Elegoo PA6-CF and PA612-CF Nylons",
+                                "url": "https://us.elegoo.com/products/pa6-cf"
+                            },
+                            {
+                                "label": "Klipper Phase Correction (Beta)",
+                                "url": "https://github.com/tetsu97/klipper-phase-correction"
+                            },
+                            {
+                                "label": "Siraya Tech ABS and ASA Pellets (All3DP)",
+                                "url": "https://all3dp.com/4/siraya-tech-enters-pellet-3d-printing-with-low-warp-abs-and-asa/"
+                            },
+                            {
+                                "label": "Lynxel Full-Colour Resin (3DPI)",
+                                "url": "https://3dprintingindustry.com/news/interview-lynxel-targets-engineering-resins-and-full-colour-printing-with-membrane-based-desktop-system-290164/"
+                            },
+                            {
+                                "label": "3DPI Awards: Vote for the Best Desktop Printers",
+                                "url": "https://3dprintingindustry.com/news/the-best-desktop-fff-3d-printers-of-2026-the-3dpi-awards-shorlist-290181/"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "quick-tip",
+                "title": "Quick Tip: Update Firmware and Slicers",
+                "description": "Security fixes landed this week for Prusa printers and PrusaSlicer, plus a Bambu Studio fix",
+                "type": "text",
+                "slides": [
+                    {
+                        "heading": "Quick Tip: Update Firmware and Slicers",
+                        "body": "Several security and crash fixes came out this week. Update before your next long print.",
+                        "bullets": [
+                            "Prusa firmware 8.0.3: fixes a bug that let any device on your network crash a printer mid-print",
+                            "PrusaSlicer 2.9.8: fixes holes in how it opens 3MF and project files",
+                            "Bambu Studio 2.9.2.65: fixes a crash after filament sync",
+                            "Download from the real sites only, like last week's tip"
+                        ],
+                        "link": "https://github.com/prusa3d/Prusa-Firmware-Buddy/releases/tag/v8.0.3",
+                        "linkLabel": "Prusa Firmware 8.0.3",
+                        "links": [
+                            {
+                                "label": "PrusaSlicer 2.9.8",
+                                "url": "https://github.com/prusa3d/PrusaSlicer/releases/tag/version_2.9.8"
+                            },
+                            {
+                                "label": "Bambu Studio Releases",
+                                "url": "https://github.com/bambulab/BambuStudio/releases"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "community-news",
+                "title": "Community News & Topics",
+                "description": "Share what you're interested in talking about, and get the daily brief",
+                "type": "text",
+                "slides": [
+                    {
+                        "heading": "Next Week's Meetup",
+                        "body": "Find something you're interested in talking about? Share it here and we'll cover it in next week's meetup!",
+                        "link": "https://github.com/MaxSikorski/3d-printing-weekly-news/issues",
+                        "linkLabel": "Submit a Topic"
+                    },
+                    {
+                        "heading": "Get ARC Today",
+                        "body": "New: ARC Today, from the Additive and Robotics Club. 3D printing, robotics and AI news every day: all the links we find between meetups on YouTube, X, Reddit and GitHub, in one place. Free. Scan to subscribe.",
+                        "link": "https://arctoday.substack.com/subscribe",
+                        "linkLabel": "arctoday.substack.com"
+                    }
+                ]
+            }
+        ]
+    },
     "2026-W49": {
         "week": "2026-W49",
         "date": "2026-12-03",
