@@ -154,6 +154,15 @@ aside { width:340px; flex:none; background:var(--side); border-right:1px solid #
 #done .stats b { display:block; font-size:clamp(1.1rem,2.3vw,1.7rem); font-weight:900; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
 #done .stats span { font-size:.72rem; color:var(--muted); }
 #done .stats .me { border-color:var(--teal); }
+#filpop { position:fixed; z-index:25; width:228px; padding:12px; border-radius:12px; background:#1f1f22; border:1px solid rgba(255,255,255,.16); box-shadow:0 12px 40px rgba(0,0,0,.5); display:none; }
+#filpop h6 { font-size:.8rem; font-weight:700; margin-bottom:9px; }
+#filpop .sw { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+#filpop .sw button { aspect-ratio:1; border-radius:50%; border:2px solid rgba(255,255,255,.15); cursor:pointer; }
+#filpop .sw button.on { border-color:#fff; box-shadow:0 0 0 2px var(--teal); }
+#filpop .sw button:hover { transform:scale(1.12); }
+#filpop .ft { display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:.75rem; color:var(--muted); }
+#filpop .ft button { background:none; border:0; color:var(--teal); cursor:pointer; font-size:.75rem; font-weight:600; }
+.fl .n, .fl .v, .dev .slot { cursor:pointer; } .fl .n:hover, .dev .slot:hover { outline:1px solid var(--teal); }
 #toast { position:fixed; top:96px; left:50%; transform:translateX(-50%); padding:9px 18px; border-radius:999px; background:#1c1c1e; border:1px solid var(--border); font-weight:600; font-size:.9rem; opacity:0; transition:opacity .25s; z-index:30; pointer-events:none; }
 #toast.show { opacity:1; }
 @media (max-width:900px) {
@@ -230,6 +239,7 @@ aside { width:340px; flex:none; background:var(--side); border-right:1px solid #
     </div>
   </div>
 </div>
+<div id="filpop" role="dialog" aria-label="Choose filament"></div>
 <div id="toast" role="status"></div>
 
 <script src="recap-2026-data.js"></script>
@@ -613,6 +623,39 @@ aside { width:340px; flex:none; background:var(--side); border-right:1px solid #
                  device: { yaw: -0.3, pitch: 0.2, zoom: 1.04, panY: 0 }, project: { yaw: -0.45, pitch: 0.42, zoom: 1.12, panY: 0.35 } };
   const FNAME = ['Weekly PLA White', 'Weekly PLA Orange', 'Weekly PLA Sky Blue', 'Weekly PLA Yellow'];
   const FIL_CSS = FIL.map(c => rgb(c));
+  // ---- filament swaps (Max, 2026-12-17): click a filament or a toolhead, pick a rainbow color. Layers already printed
+  // keep the color they were printed in; new layers come out in the new one, like a real filament change.
+  const FIL0 = FIL.map(c => c.slice()), FNAME0 = FNAME.slice();
+  const ROYGBIV = [['Red', [220, 38, 38]], ['Orange', [240, 110, 24]], ['Yellow', [245, 200, 30]], ['Green', [46, 170, 74]],
+                   ['Blue', [36, 110, 230]], ['Indigo', [75, 60, 185]], ['Violet', [160, 80, 210]]];
+  try {
+    const saved = JSON.parse(localStorage.getItem('recap2026:fil') || 'null');
+    if (Array.isArray(saved) && saved.length === 4) saved.forEach((s, i) => { if (s && Array.isArray(s.c) && s.c.length === 3) { FIL[i] = s.c.map(Number); FNAME[i] = 'Weekly PLA ' + String(s.n).slice(0, 12); FIL_CSS[i] = rgb(FIL[i]); } });
+  } catch (e) {}
+  function setFil(i, name, c) {
+    FIL[i] = c.slice(); FNAME[i] = 'Weekly PLA ' + name; FIL_CSS[i] = rgb(c);
+    try { localStorage.setItem('recap2026:fil', JSON.stringify(FIL.map((cc, k) => ({ c: cc, n: FNAME[k].replace('Weekly PLA ', '') })))); } catch (e) {}
+    drawLegend(); refreshSide(true);
+  }
+  function resetFil() {
+    FIL0.forEach((c, i) => { FIL[i] = c.slice(); FNAME[i] = FNAME0[i]; FIL_CSS[i] = rgb(c); });
+    try { localStorage.removeItem('recap2026:fil'); } catch (e) {}
+    drawLegend(); refreshSide(true);
+  }
+  const pop = document.getElementById('filpop');
+  function openPop(i, anchor) {
+    pop.innerHTML = `<h6>T${i + 1} · choose filament</h6><div class="sw">${ROYGBIV.map(([n, c], k) => `<button data-k="${k}" title="${n}" aria-label="${n}" style="background:${rgb(c)}" class="${FNAME[i].endsWith(' ' + n) ? 'on' : ''}"></button>`).join('')}</div>
+      <div class="ft"><span>${printState === 'printing' ? 'New layers print in the new color' : 'Changes the print and the spools'}</span><button id="filReset">Reset</button></div>`;
+    const r = anchor.getBoundingClientRect();
+    pop.style.left = Math.min(innerWidth - 240, r.right + 8) + 'px'; pop.style.top = Math.min(innerHeight - 150, r.top - 6) + 'px'; pop.style.display = 'block';
+    pop.querySelectorAll('.sw button').forEach(b => b.onclick = () => {
+      const [n, c] = ROYGBIV[+b.dataset.k]; setFil(i, n, c); pop.style.display = 'none';
+      say(`T${i + 1} → ${n}${printState === 'printing' ? ' · new layers print in ' + n.toLowerCase() : ''}`);
+    });
+    $('filReset').onclick = () => { resetFil(); pop.style.display = 'none'; say('Filaments reset'); };
+  }
+  side.addEventListener('click', e => { const el = e.target.closest('[data-t]'); if (el) { e.stopPropagation(); openPop(+el.dataset.t, el); } });
+  document.addEventListener('click', e => { if (pop.style.display === 'block' && !e.target.closest('#filpop')) pop.style.display = 'none'; });
   const toolVox = [0, 0, 0, 0]; vox.forEach(v => toolVox[toolOf(v)]++);
 
   // ---- sidebars
@@ -637,7 +680,7 @@ aside { width:340px; flex:none; background:var(--side); border-right:1px solid #
         <div class="nz"><span class="lab">Nozzle</span>${[1, 2, 3, 4].map(i => `<div><b>T${i}</b> 0.4 <span>Standard</span></div>`).join('')}</div>
       </div>
       <div class="sh"><span class="ic">◍</span>Filament<span class="r">⚙</span></div>
-      <div class="sb"><div class="fl">${FIL.map((c, i) => `<div><span class="n" style="background:${FIL_CSS[i]}">${i + 1}</span><span class="v">${FNAME[i].replace('Weekly ', '')}</span></div>`).join('')}</div>
+      <div class="sb"><div class="fl">${FIL.map((c, i) => `<div><span class="n" data-t="${i}" title="Change filament" style="background:${FIL_CSS[i]}">${i + 1}</span><span class="v" data-t="${i}" title="Change filament">${FNAME[i].replace('Weekly ', '')}</span></div>`).join('')}</div>
         <div class="addmix">＋ Add Mixed Filament</div></div>
       <div class="sh"><span class="ic">◈</span>Process<span class="seg"><span class="on">Global</span><span>Objects</span></span></div>
       <div class="preset">⌄ 1 week Standard @Weekly Toolchanger (0.4 nozzle)</div>
@@ -774,7 +817,8 @@ aside { width:340px; flex:none; background:var(--side); border-right:1px solid #
     steps.forEach((s, k) => tl.call(() => { log.textContent += s + '\n'; $('prog').querySelector('.t').textContent = s.split('…')[0] + '…'; }, null, k * 0.42)
       .to('#prog .bar i', { width: ((k + 1) / steps.length * 100) + '%', duration: 0.4, ease: 'none' }, k * 0.42));
   }
-  $('legendRows').innerHTML = FIL.map((c, i) => `<div><i style="background:${FIL_CSS[i]}"></i>T${i + 1} ${FNAME[i].replace('Weekly PLA ', '')}<small>${Math.round(toolVox[i] / vox.length * 100)}%</small></div>`).join('');
+  function drawLegend() { $('legendRows').innerHTML = FIL.map((c, i) => `<div><i style="background:${FIL_CSS[i]}"></i>T${i + 1} ${FNAME[i].replace('Weekly PLA ', '')}<small>${Math.round(toolVox[i] / vox.length * 100)}%</small></div>`).join(''); }
+  drawLegend();
   // the layer slider can be dragged
   (() => {
     const rail = $('slider').querySelector('.rail'); let on = false;
@@ -797,7 +841,30 @@ aside { width:340px; flex:none; background:var(--side); border-right:1px solid #
   // ---- toolchanges, like the real machine: drive to the back, slide the head into its slot, move over, pull the next one out
   const CHG_MS = 430;
   let activeTool = null, chg = null, carried = null;
-  const carr = { x: CX, y: CY - 6 };
+  const PARK = () => ({ x: CX + DOCK_DX[0], y: DOCK_Y() - 4.6 });   // home: the empty carriage waits in front of T1's dock
+  const carr = PARK();
+  let park = null;                                    // the end-of-print move: dock the last head, then go home
+  function animAt(a, t, ms) {
+    let k = Math.min(1, (t - a.t0) / ms) * a.total;
+    for (let i = 0; i < a.segs.length; i++) {
+      if (k <= a.segs[i] || i === a.segs.length - 1) {
+        const q = Math.min(1, k / a.segs[i]), e = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2, p0 = a.pts[i], p1 = a.pts[i + 1];
+        return { x: p0[0] + (p1[0] - p0[0]) * e, y: p0[1] + (p1[1] - p0[1]) * e, carried: q < 0.5 ? p0[2] : p1[2] };
+      }
+      k -= a.segs[i];
+    }
+  }
+  function pathOf(pts, t) {
+    const segs = []; for (let i = 1; i < pts.length; i++) segs.push(Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) || 1.4);
+    return { pts, segs, total: segs.reduce((a, b) => a + b, 0), t0: t };
+  }
+  function startPark(t) {
+    const yIn = DOCK_Y(), yOut = yIn - 4.6, dx = i => CX + DOCK_DX[i], from = activeTool, home = PARK();
+    const pts = [[carr.x, carr.y, from]];
+    if (from !== null) pts.push([dx(from), yOut, from], [dx(from), yIn, from], [dx(from), yIn, null], [dx(from), yOut, null]);
+    pts.push([home.x, home.y, null]);
+    park = pathOf(pts, t);
+  }
   function startChange(from, to, target, t) {
     const yIn = DOCK_Y(), yOut = yIn - 4.6, dx = i => CX + DOCK_DX[i];
     const pts = [[carr.x, carr.y, from]];
@@ -820,7 +887,8 @@ aside { width:340px; flex:none; background:var(--side); border-right:1px solid #
   function startPrint() {
     if (!sliced || printState === 'printing') return;
     printState = 'printing'; printed = 0; curLayer = -1; msDone = new Set(); paused = false; holdUntil = 0;
-    activeTool = null; carried = null; chg = null; carr.x = CX; carr.y = CY - 6;
+    activeTool = null; carried = null; chg = null; park = null; Object.assign(carr, PARK());
+    vox.forEach(v => { v.c = null; });
     $('cDecks').textContent = $('cTopics').textContent = $('cSlides').textContent = '0';
     CAMS.device = { yaw: -0.3, pitch: 0.2, zoom: 1.04, panY: 0 };
     setView('device'); buzz(true); lastT = performance.now();
@@ -843,8 +911,11 @@ aside { width:340px; flex:none; background:var(--side); border-right:1px solid #
       holdUntil = performance.now() + (reduce ? 1500 : 3600);
     }
   }
-  function finish() {
-    printState = 'done'; paused = false; chg = null; buzz(false); printed = vox.length; carried = null; activeTool = null; carr.x = CX; carr.y = CY - 6;
+  function finish(natural) {
+    vox.forEach(v => { if (!v.c) v.c = FIL[toolOf(v)].slice(); });   // skipped to the end: the rest prints in today's colors
+    printState = 'done'; paused = false; chg = null; buzz(false); printed = vox.length;
+    if (natural && activeTool !== null) startPark(performance.now());           // dock the last head, then park in front of T1
+    else { carried = null; activeTool = null; park = null; Object.assign(carr, PARK()); }
     $('m600').style.display = 'none'; sliced = true;
     $('done').style.display = 'none';   // so updateHud re-runs the stat count-up
     if (view !== 'device' && view !== 'project') setView('device'); else { refreshSide(true); updateHud(); }
@@ -930,11 +1001,12 @@ aside { width:340px; flex:none; background:var(--side); border-right:1px solid #
           const before = Math.floor(printed);
           let next = Math.min(vox.length, printed + rate * dt * (reduce ? 4 : 1));
           for (let j = i0 + 1; j <= Math.floor(next) && j < vox.length; j++) if (toolOf(vox[j]) !== activeTool) { next = j; break; }   // stop for the next color
+          for (let j = before; j < Math.floor(next) && j < vox.length; j++) vox[j].c = FIL[toolOf(vox[j])].slice();   // the color it was printed in
           printed = next;
           const cv0 = vox[Math.min(Math.floor(printed), vox.length - 1)]; carr.x = cv0.x + 0.5; carr.y = cv0.y + 0.5;
           if (snd && snd.src.playbackRate.value > 1.1) { sndRate(0.96 + Math.min(0.12, rate * 0.002)); buzz(true); }
           if (Math.floor(printed) >= layerEnd[l] && before < layerEnd[l]) onLayerDone(l);
-          if (printed >= vox.length) finish();
+          if (printed >= vox.length) finish(true);
         }
       }
       const pct = printed / vox.length * 100;
@@ -946,6 +1018,10 @@ aside { width:340px; flex:none; background:var(--side); border-right:1px solid #
         set('dvSt', paused ? 'Paused' : chg ? 'Changing tool' : 'Printing'); const b = $('dvBar'); if (b) b.style.width = pct.toFixed(1) + '%';
       }
     }
+    if (park) {
+      const c = animAt(park, t, 1100); carr.x = c.x; carr.y = c.y; carried = c.carried;
+      if (t - park.t0 >= 1100) { park = null; carried = null; activeTool = null; refreshSide(true); }
+    }
     // camera: follow the print gently in Device; sway elsewhere so "2026" reads the right way round (drag to look around)
     if (!drag && t > idleSpin) {
       const target = view === 'device' ? -0.3 + Math.sin(t / 6000) * 0.14 : -0.45 + Math.sin(t / (view === 'project' ? 3200 : 4800)) * (view === 'project' ? 0.6 : 0.4);
@@ -953,7 +1029,8 @@ aside { width:340px; flex:none; background:var(--side); border-right:1px solid #
     }
     device = view === 'device';
     setCam(); g.clearRect(0, 0, W, H);
-    const fil = (v, k = 1) => FIL[toolOf(v)].map(c => Math.min(255, c * k));
+    const fil = (v, k = 1) => FIL[toolOf(v)].map(c => Math.min(255, c * k));                     // the plan (slicer views)
+    const got = (v, k = 1) => (v.c || FIL[toolOf(v)]).map(c => Math.min(255, c * k));             // what actually came out
     if (view === 'prepare') {
       drawSlicerPlate(); drawModel(vox.length, v => fil(v, 0.92));
     } else if (view === 'preview') {
@@ -967,9 +1044,9 @@ aside { width:340px; flex:none; background:var(--side); border-right:1px solid #
       } else { g.globalAlpha = 0.35; drawModel(vox.length, v => fil(v, 0.8)); g.globalAlpha = 1; }
     } else if (view === 'device') {
       const n = printState === 'idle' ? 0 : Math.floor(printed), v = printState === 'printing' ? vox[Math.min(n, vox.length - 1)] : null;
-      drawPrinter(n, { x: carr.x, y: carr.y, carried: printState === 'printing' ? carried : null, v, hot: printState === 'printing' && !chg && !paused }, (vv, fresh) => fil(vv, fresh && printState === 'printing' ? 1.1 : 1));
+      drawPrinter(n, { x: carr.x, y: carr.y, carried: printState === 'printing' || park ? carried : null, v, hot: printState === 'printing' && !chg && !paused }, (vv, fresh) => got(vv, fresh && printState === 'printing' ? 1.1 : 1));
     } else {
-      drawSlicerPlate(); drawModel(vox.length, v => fil(v));
+      drawSlicerPlate(); drawModel(vox.length, v => printState === 'done' ? got(v) : fil(v));   // Project: the real print once it exists
     }
     drawCube();
     requestAnimationFrame(frame);
