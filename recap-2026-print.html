@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026, Printed — 3D Printing Weekly</title>
+<meta name="description" content="Slice and print 3D Printing Weekly's 2026: one layer per meetup deck, 29 layers, every number counted.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Standalone page. The slicer window follows the layout of a modern desktop slicer (top tabs, left settings sidebar,
+   grey 3D viewport) under our own name: no real slicer's or printer maker's name or logo. Colors are real here on purpose
+   (Max, 2026-12-17): filaments, the teal accent and the printer. */
+:root { --fg:#fff; --muted:rgba(255,255,255,.56); --faint:rgba(255,255,255,.1); --teal:#00a389; --teal2:#0b7d6b;
+  --bar:#232326; --bar2:#1c1c1e; --side:#2a2a2d; --sec:#323236; --field:#1f1f22; --border:rgba(255,255,255,.1);
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { height:100%; background:#000; color:var(--fg); font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; overflow:hidden; }
+button { font:inherit; color:inherit; }
+button:focus-visible, a:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+a { color:inherit; }
+
+/* boot */
+#boot { position:fixed; inset:0; z-index:20; display:flex; align-items:center; justify-content:center; background:#000; cursor:pointer; }
+#press { font-family:var(--mono); letter-spacing:.3em; font-size:clamp(.8rem,1.6vw,1rem); color:rgba(255,255,255,.7); animation:blink 1.4s steps(2) infinite; }
+@keyframes blink { 50% { opacity:.15; } }
+#term { font-family:var(--mono); font-size:clamp(.78rem,1.5vw,1rem); line-height:1.7; white-space:pre; color:rgba(255,255,255,.85); display:none; max-width:92vw; overflow:hidden; }
+#term .dim { color:rgba(255,255,255,.4); } #term .ok { color:#fff; font-weight:700; }
+#term .cursor { display:inline-block; width:.6em; height:1.1em; background:#fff; vertical-align:-.15em; animation:blink 1s steps(2) infinite; }
+
+/* window */
+#app { position:fixed; inset:clamp(0px,1.6vw,18px); display:flex; flex-direction:column; background:var(--bar); border:1px solid var(--border); border-radius:12px; overflow:hidden; opacity:0; }
+.title { position:relative; height:30px; display:flex; align-items:center; padding:0 12px; background:var(--bar2); font-size:.8rem; font-weight:700; color:rgba(255,255,255,.8); flex:none; }
+.title .dots { display:flex; gap:7px; } .title .dots i { width:12px; height:12px; border-radius:50%; }
+.title .dots i:nth-child(1) { background:#ff5f57; } .title .dots i:nth-child(2) { background:#febc2e; } .title .dots i:nth-child(3) { background:#28c840; }
+.title .name { position:absolute; left:0; right:0; text-align:center; pointer-events:none; }
+.top { display:flex; align-items:stretch; height:44px; background:var(--bar); border-bottom:1px solid #111; flex:none; }
+.home { width:44px; display:grid; place-items:center; color:rgba(255,255,255,.8); text-decoration:none; }
+.tab { display:flex; align-items:center; gap:9px; padding:0 22px; font-size:.95rem; font-weight:500; color:rgba(255,255,255,.85); background:transparent; border:0; cursor:pointer; }
+.tab svg { width:19px; height:19px; } .tab:hover { background:rgba(255,255,255,.05); }
+.tab.on { background:var(--teal2); color:#fff; }
+.top .sp { flex:1; }
+.act { display:flex; align-items:center; gap:10px; padding-right:12px; }
+.pill { display:flex; align-items:stretch; height:30px; border-radius:999px; overflow:hidden; background:#4a4a4e; border:0; cursor:pointer; font-size:.88rem; font-weight:600; color:#fff; }
+.pill i { display:grid; place-items:center; width:26px; background:var(--teal); font-style:normal; font-size:.7rem; }
+.pill span { display:flex; align-items:center; padding:0 18px 0 12px; }
+.pill:disabled { opacity:.45; cursor:default; }
+.pill.go span { background:#5b5b60; }
+.body { flex:1; display:flex; min-height:0; }
+
+/* left settings sidebar */
+aside { width:340px; flex:none; background:var(--side); border-right:1px solid #111; overflow-y:auto; overflow-x:hidden; font-size:.86rem; }
+.sh { display:flex; align-items:center; gap:9px; padding:10px 12px; background:var(--sec); font-weight:600; font-size:.95rem; border-top:1px solid #1d1d20; }
+.sh .ic { color:var(--teal); display:grid; place-items:center; } .sh .r { margin-left:auto; display:flex; gap:10px; color:rgba(255,255,255,.55); }
+.sb { padding:10px 12px 12px; }
+.card { display:flex; gap:8px; }
+.card .pr { flex:1; min-width:0; display:flex; align-items:center; gap:10px; padding:10px; border:1px solid var(--border); border-radius:8px; background:var(--field); position:relative; }
+.card .pr:after { content:'✓'; position:absolute; right:-1px; top:-1px; width:16px; height:16px; background:var(--teal); color:#fff; font-size:.62rem; display:grid; place-items:center; border-radius:0 8px 0 6px; }
+.card .pr b { font-weight:600; font-size:.84rem; line-height:1.25; }
+.card .va { width:82px; padding:6px; border:1px solid var(--border); border-radius:8px; background:var(--field); text-align:center; font-size:.72rem; color:var(--muted); }
+.card .va b { display:block; color:#fff; font-size:.95rem; margin:2px 0; }
+.mini { width:34px; height:34px; flex:none; }
+.nz { margin-top:10px; border:1px solid var(--border); border-radius:8px; padding:8px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; position:relative; }
+.nz .lab { position:absolute; top:-9px; left:10px; background:var(--side); padding:0 4px; font-size:.75rem; color:var(--muted); }
+.nz div { display:flex; align-items:center; gap:6px; font-size:.78rem; } .nz div b { font-weight:700; } .nz div span { flex:1; padding:4px 6px; background:var(--field); border:1px solid var(--border); border-radius:5px; }
+.fl { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; }
+.fl div { display:flex; align-items:center; gap:7px; min-width:0; }
+.fl .n { flex:none; width:22px; height:24px; display:grid; place-items:center; font-weight:800; font-size:.8rem; border-radius:3px; color:#111; }
+.fl .v { flex:1; min-width:0; padding:5px 7px; background:var(--field); border:1px solid var(--border); border-radius:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:.78rem; }
+.addmix { margin-top:9px; padding:7px; text-align:center; border-radius:6px; background:rgba(255,255,255,.05); color:rgba(255,255,255,.75); font-size:.8rem; }
+.seg { display:flex; gap:2px; margin-left:12px; background:#1f1f22; border-radius:999px; padding:2px; font-size:.78rem; font-weight:500; }
+.seg span { padding:3px 10px; border-radius:999px; color:var(--muted); } .seg span.on { background:var(--teal2); color:#fff; }
+.preset { margin:10px 12px 0; padding:7px 9px; background:var(--field); border:1px solid var(--border); border-radius:6px; font-size:.82rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ptabs { display:flex; flex-wrap:wrap; gap:2px 11px; padding:10px 12px 0; border-bottom:1px solid var(--border); }
+.ptabs button { background:none; border:0; padding:5px 0; color:var(--muted); font-size:.8rem; cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; }
+.ptabs button.on { color:#fff; font-weight:700; border-bottom-color:var(--teal); }
+.grp { padding:10px 12px 4px; }
+.grp h4 { display:flex; align-items:center; gap:8px; font-size:.88rem; font-weight:700; margin-bottom:6px; }
+.grp h4:after { content:''; flex:1; height:1px; background:var(--border); }
+.f { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:4px 0 4px 8px; }
+.f span { color:rgba(255,255,255,.85); }
+.f b { min-width:128px; display:flex; justify-content:space-between; gap:8px; padding:5px 8px; background:var(--field); border:1px solid var(--border); border-radius:4px; font-weight:500; font-variant-numeric:tabular-nums; }
+.f b i { font-style:normal; color:var(--muted); font-size:.75rem; }
+.dev { display:grid; gap:8px; }
+.dev .slot { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; background:var(--field); border:1px solid var(--border); }
+.dev .slot.on { border-color:var(--teal); box-shadow:0 0 0 1px var(--teal) inset; }
+.dev .slot i { width:16px; height:16px; border-radius:50%; flex:none; }
+.dev .slot small { margin-left:auto; color:var(--muted); }
+.kv { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.kv div { padding:8px 10px; border-radius:8px; background:var(--field); border:1px solid var(--border); }
+.kv span { display:block; font-size:.72rem; color:var(--muted); } .kv b { font-size:1rem; font-variant-numeric:tabular-nums; }
+.bar2 { height:6px; border-radius:6px; background:var(--faint); overflow:hidden; margin:6px 0 2px; } .bar2 i { display:block; height:100%; width:0; background:var(--teal); }
+.decks { display:grid; gap:4px; }
+.decks a { display:flex; gap:10px; padding:7px 8px; border-radius:6px; text-decoration:none; font-size:.8rem; line-height:1.3; }
+.decks a:hover { background:rgba(255,255,255,.06); } .decks a b { color:var(--muted); font-weight:600; min-width:34px; font-variant-numeric:tabular-nums; }
+.btnrow { display:grid; gap:8px; padding:12px; }
+.bigbtn { padding:11px; border-radius:8px; border:0; background:var(--teal); color:#fff; font-weight:700; cursor:pointer; text-align:center; text-decoration:none; display:block; }
+.bigbtn.sec { background:#3a3a3e; }
+
+/* viewport */
+#view { position:relative; flex:1; min-width:0; background:radial-gradient(ellipse at 55% 40%, #55565b 0%, #45464a 55%, #3b3c40 100%); }
+#view.dev { background:radial-gradient(ellipse at 50% 38%, #26272b 0%, #151517 75%); }
+#cv { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; }
+#cv:active { cursor:grabbing; }
+.tools { position:absolute; left:10px; top:8px; display:flex; gap:4px; padding:4px 6px; background:rgba(40,40,44,.55); border-radius:6px; }
+.tools svg { width:24px; height:24px; opacity:.38; }
+.tools .sep { width:1px; background:rgba(255,255,255,.18); margin:2px 4px; }
+#cube { position:absolute; left:10px; bottom:10px; width:96px; height:96px; }
+.rbtns { position:absolute; left:118px; bottom:16px; display:flex; flex-direction:column; gap:8px; }
+.rbtns button, .rbtns a { width:36px; height:36px; border-radius:50%; border:0; background:rgba(30,30,33,.82); color:#ddd; display:grid; place-items:center; cursor:pointer; text-decoration:none; font-size:.9rem; }
+.rbtns .muted { opacity:.45; text-decoration:line-through; }
+#log { position:absolute; left:18px; bottom:130px; font-family:var(--mono); font-size:.78rem; line-height:1.65; white-space:pre; color:rgba(255,255,255,.8); pointer-events:none; }
+#hint { position:absolute; left:50%; top:62px; transform:translateX(-50%); padding:8px 16px; border-radius:999px; background:rgba(20,20,22,.8); font-size:.85rem; color:rgba(255,255,255,.85); display:none; white-space:nowrap; }
+#slider { position:absolute; right:22px; top:50%; transform:translateY(-50%); height:62%; display:none; flex-direction:column; align-items:center; gap:8px; font-family:var(--mono); font-size:.72rem; color:#fff; touch-action:none; }
+#slider .num { padding:2px 6px; border-radius:4px; background:rgba(20,20,22,.8); }
+#slider .rail { position:relative; flex:1; width:8px; border-radius:6px; background:rgba(0,0,0,.35); cursor:pointer; }
+#slider .fill { position:absolute; left:0; right:0; bottom:0; border-radius:6px; background:var(--teal); }
+#slider .knob { position:absolute; left:50%; width:18px; height:18px; margin:-9px 0 0 -9px; border-radius:50%; background:#fff; border:3px solid var(--teal); cursor:grab; }
+#legend { position:absolute; right:60px; top:14px; padding:10px 12px; border-radius:8px; background:rgba(28,28,31,.85); font-size:.78rem; display:none; min-width:170px; }
+#legend h5 { font-size:.75rem; color:var(--muted); font-weight:600; margin-bottom:6px; }
+#legend div { display:flex; align-items:center; gap:8px; padding:2px 0; } #legend i { width:12px; height:12px; border-radius:2px; } #legend small { margin-left:auto; color:var(--muted); }
+#prog { position:absolute; left:50%; top:60px; transform:translateX(-50%); width:min(420px,70%); display:none; }
+#prog .bar { height:6px; border-radius:6px; background:rgba(0,0,0,.35); overflow:hidden; } #prog .bar i { display:block; height:100%; width:0; background:var(--teal); }
+#prog .t { margin-top:8px; text-align:center; font-size:.8rem; color:rgba(255,255,255,.8); }
+.hud { position:absolute; display:none; }
+#lcd { top:54px; right:16px; padding:10px 12px; border-radius:10px; background:rgba(0,0,0,.72); border:1px solid var(--border); font-family:var(--mono); font-size:.78rem; min-width:230px; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+#lcd .st { display:flex; align-items:center; gap:8px; font-weight:700; letter-spacing:.08em; }
+#lcd .st i { width:8px; height:8px; border-radius:50%; background:var(--teal); animation:blink 1s steps(2) infinite; }
+#lcd .bar { margin:8px 0 5px; height:5px; border-radius:5px; background:var(--faint); overflow:hidden; } #lcd .bar b { display:block; height:100%; width:0; background:var(--teal); }
+#lcd .sub { color:var(--muted); }
+#deck { left:166px; bottom:16px; width:min(440px,calc(100% - 182px)); padding:14px 16px; border-radius:12px; background:rgba(0,0,0,.72); border:1px solid var(--border); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+#deck .k { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+#deck .t { font-size:clamp(1rem,1.8vw,1.25rem); font-weight:800; line-height:1.2; margin-top:6px; letter-spacing:-.01em; }
+#deck .m { font-size:.82rem; color:var(--muted); margin-top:6px; }
+#count { right:16px; top:54px; gap:10px; }
+#count div { padding:9px 13px; border-radius:10px; background:rgba(0,0,0,.72); border:1px solid var(--border); text-align:right; min-width:86px; }
+#count b { display:block; font-size:clamp(1.1rem,2.2vw,1.7rem); font-weight:900; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+#count span { font-size:.7rem; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; }
+#m600 { left:50%; top:46%; width:min(520px,calc(100% - 40px)); padding:26px 28px; border-radius:18px; background:rgba(8,8,9,.92); border:1px solid rgba(255,255,255,.22); text-align:center; z-index:3; }
+#m600 .k { font-family:var(--mono); font-size:.75rem; letter-spacing:.2em; color:var(--teal); }
+#m600 .n { font-size:clamp(3rem,9vw,5.5rem); font-weight:900; letter-spacing:-.05em; line-height:1; margin-top:12px; font-variant-numeric:tabular-nums; }
+#m600 .l { font-size:clamp(1rem,2vw,1.25rem); font-weight:600; margin-top:12px; line-height:1.35; }
+#m600 .s { font-size:.86rem; color:var(--muted); margin-top:10px; }
+#done { inset:0; pointer-events:none; }
+#done .head { position:absolute; top:56px; left:0; right:0; text-align:center; }
+#done .head .k { font-family:var(--mono); font-size:.78rem; letter-spacing:.2em; color:var(--teal); }
+#done .head h2 { font-size:clamp(1.6rem,4vw,2.7rem); font-weight:900; letter-spacing:-.03em; margin-top:6px; }
+#done .head p { color:rgba(255,255,255,.7); font-size:.9rem; margin-top:6px; }
+#done .stats { position:absolute; left:130px; right:16px; bottom:16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap:8px; }
+#done .stats div { padding:10px 12px; border-radius:10px; background:rgba(0,0,0,.65); border:1px solid var(--border); }
+#done .stats b { display:block; font-size:clamp(1.1rem,2.3vw,1.7rem); font-weight:900; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+#done .stats span { font-size:.72rem; color:var(--muted); }
+#done .stats .me { border-color:var(--teal); }
+#toast { position:fixed; top:96px; left:50%; transform:translateX(-50%); padding:9px 18px; border-radius:999px; background:#1c1c1e; border:1px solid var(--border); font-weight:600; font-size:.9rem; opacity:0; transition:opacity .25s; z-index:30; pointer-events:none; }
+#toast.show { opacity:1; }
+@media (max-width:900px) {
+  .tab { padding:0 12px; font-size:.82rem; } .tab svg { display:none; } .pill span { padding:0 10px 0 8px; } .pill i { width:20px; }
+  .body { flex-direction:column; } aside { width:auto; order:2; max-height:40%; border-right:0; border-top:1px solid #111; } #view { order:1; }
+  .tools, #count, #legend { display:none !important; } #done .stats { left:16px; grid-template-columns:repeat(4,1fr); bottom:120px; }
+  #lcd { min-width:0; } .title .name { font-size:.72rem; }
+  .rbtns { left:auto; right:12px; bottom:12px; } #cube { width:72px; height:72px; } #deck { left:10px; width:calc(100% - 70px); }
+}
+@media (max-width:560px) { .tab[data-v="project"] { display:none; } .home { display:none; } }
+</style>
+</head>
+<body>
+<div id="boot" role="button" tabindex="0" aria-label="Press any key to start">
+  <div id="press">PRESS ANY KEY TO START</div>
+  <div id="term" aria-live="polite"></div>
+</div>
+
+<div id="app" aria-hidden="true">
+  <div class="title"><div class="dots"><i></i><i></i><i></i></div><div class="name">*2026.3mf — Year Slicer</div></div>
+  <div class="top">
+    <a class="home" href="index.html" title="3D Printing Weekly home" aria-label="Home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="tab on" data-v="prepare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Prepare</button>
+    <button class="tab" data-v="preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 4l9 4.5-9 4.5-9-4.5z"/><path d="M3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></svg>Preview</button>
+    <button class="tab" data-v="device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><rect x="7" y="9" width="10" height="9"/><path d="M8 6h3"/></svg>Device</button>
+    <button class="tab" data-v="project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Project</button>
+    <div class="sp"></div>
+    <div class="act">
+      <button class="pill" id="sliceBtn"><i>⌄</i><span>Slice plate</span></button>
+      <button class="pill go" id="printBtn" disabled><i>⌄</i><span>Print</span></button>
+    </div>
+  </div>
+  <div class="body">
+    <aside id="side"></aside>
+    <div id="view">
+      <canvas id="cv" aria-label="The year 2026 as a 3D print"></canvas>
+      <div class="tools" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><path d="M12 4l7 4v8l-7 4-7-4V8z"/><path d="M15 15h5M17.5 12.5v5"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><path d="M4 4h12v12H4zM4 8h12M4 12h12M8 4v12M12 4v12"/><path d="M16 17h5M18.5 14.5v5"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><path d="M12 3l8 9-8 9-8-9z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8"/></svg>
+        <div class="sep"></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+        <div class="sep"></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M21 12l-3-3M21 12l-3 3"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><path d="M19 12a7 7 0 1 1-2-5"/><path d="M17 3v4h-4"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><rect x="4" y="4" width="16" height="16"/><path d="M4 4l16 16"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><path d="M5 19L19 5M6 6h12v12"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M6 5h12M12 5v14"/></svg>
+      </div>
+      <canvas id="cube" aria-hidden="true"></canvas>
+      <div class="rbtns">
+        <button id="mute" aria-label="Mute music" title="Music on/off (M)">♪</button>
+        <button id="track" aria-label="Next soundtrack" title="Soundtrack (T)">♫</button>
+        <button id="skip" aria-label="Skip to the finished print" title="Skip to the finished print (Esc)">⏭</button>
+        <a href="recap-2026.html" aria-label="The 2026 film" title="The 2026 film">▶</a>
+      </div>
+      <div id="log"></div>
+      <div id="hint"></div>
+      <div id="prog"><div class="bar"><i></i></div><div class="t">Slicing…</div></div>
+      <div id="legend"><h5>Color scheme · Filament</h5><div id="legendRows"></div></div>
+      <div id="slider"><span class="num" id="sTop">29</span><div class="rail"><div class="fill"></div><div class="knob"></div></div><span class="num">1</span></div>
+      <div class="hud" id="lcd"><div class="st"><i></i><span id="lcdState">PRINTING</span></div><div class="bar"><b></b></div><div class="sub" id="lcdSub">Layer 1/29</div></div>
+      <div class="hud" id="deck"><div class="k" id="dk"></div><div class="t" id="dt"></div><div class="m" id="dm"></div></div>
+      <div class="hud" id="count"><div><b id="cDecks">0</b><span>decks</span></div><div><b id="cTopics">0</b><span>topics</span></div><div><b id="cSlides">0</b><span>slides</span></div></div>
+      <div class="hud" id="m600"><div class="k" id="mk"></div><div class="n" id="mn"></div><div class="l" id="ml"></div><div class="s" id="ms"></div></div>
+      <div class="hud" id="done">
+        <div class="head"><div class="k" id="doneK">PRINT COMPLETE · 29 / 29 LAYERS</div><h2 id="doneH">2026, printed.</h2><p>Drag to spin it. Every layer is one Thursday.</p></div>
+        <div class="stats" id="stats"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="recap-2026-data.js"></script>
+<script src="recap-2026-music.js"></script>
+<script src="gsap.min.js"></script>
+<script>
+(() => {
+  const R = window.RECAP_2026, T = R.totals, Music = window.RecapMusic;
+  const $ = id => document.getElementById(id);
+  const fmt = n => Number(n).toLocaleString('en-US');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const dateLong = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  const dateShort = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DECKS = R.decks, NL = DECKS.length;          // one layer per deck
+  const brands = R.brands.filter(b => b[0] === 'Prusa' || b[0] === 'Bambu');
+  const corner = id => (R.corners.find(c => c.id === id) || { n: 0 }).n;
+
+  // ---- this visitor's own hearts (localStorage the deck pages write; nothing leaves the device)
+  let myHearts = 0;
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('likes:liked:2026-')) myHearts += Object.keys(JSON.parse(localStorage.getItem(k)) || {}).length;
+    }
+  } catch (e) {}
+
+  // ================= the model: "2026" in a 5×7 voxel font, one print layer per deck =================
+  const FONT = {
+    '2': ['.###.', '#...#', '....#', '...#.', '..#..', '.#...', '#####'],
+    '0': ['.###.', '#...#', '#..##', '#.#.#', '##..#', '#...#', '.###.'],
+    '6': ['..##.', '.#...', '#....', '####.', '#...#', '#...#', '.###.']
+  };
+  const TEXT = '2026', GAP = 1, COLS = TEXT.length * 5 + (TEXT.length - 1) * GAP, ROWS = 7;
+  const GLYPH_LAYERS = NL - 1;                       // layer 0 = the base plate (deck one)
+  const LH = ROWS / GLYPH_LAYERS;                    // layer height so the glyph cells come out cube-ish
+  const DEPTH = 2;
+  const cells = [];                                  // [x, row] filled glyph cells
+  [...TEXT].forEach((ch, gi) => FONT[ch].forEach((line, row) => [...line].forEach((c, col) => { if (c === '#') cells.push([gi * (5 + GAP) + col, row]); })));
+  const vox = [];                                    // {x,y,l} in print order (layer by layer, snake path)
+  {
+    const base = [];
+    for (let x = -1; x <= COLS; x++) for (let y = -1; y <= DEPTH; y++) base.push({ x, y, l: 0 });
+    base.sort((a, b) => a.y - b.y || ((a.y % 2) ? b.x - a.x : a.x - b.x));
+    vox.push(...base);
+    for (let l = 1; l < NL; l++) {
+      const row = ROWS - 1 - Math.floor((l - 1) * ROWS / GLYPH_LAYERS);
+      const lay = [];
+      cells.filter(c => c[1] === row).forEach(([x]) => { for (let y = 0; y < DEPTH; y++) lay.push({ x, y, l }); });
+      const tl = a => Math.min(3, Math.floor(a.x / (5 + GAP)));     // which head prints this digit
+      // print each color in one go per layer, alternating the color order so each layer starts with the head already loaded
+      lay.sort((a, b) => (l % 2 ? tl(a) - tl(b) : tl(b) - tl(a)) || a.y - b.y || ((a.y + l) % 2 ? b.x - a.x : a.x - b.x));
+      vox.push(...lay);
+    }
+  }
+  const layerEnd = [];                               // index in vox where each layer finishes
+  vox.forEach((v, i) => { layerEnd[v.l] = i + 1; });
+  const zOf = l => l === 0 ? 0 : 0.3 + (l - 1) * LH; // base plate is 0.3 thick
+  const hOf = l => l === 0 ? 0.3 : LH;
+  const CX = COLS / 2, CY = DEPTH / 2, CZ = (0.3 + GLYPH_LAYERS * LH) / 2;
+
+  // ---- filament colors (Max, 2026-12-17: the print and the printer get their real colors on this page)
+  const FIL = [[240, 239, 234], [236, 104, 31], [142, 196, 222], [242, 182, 50]];   // white, orange, sky blue, yellow
+  const toolOf = v => v.l === 0 ? 0 : Math.min(3, Math.floor(v.x / (5 + GAP)));     // one digit per toolhead
+  const rgb = (c, k = 1, a = 1) => `rgba(${Math.round(c[0] * k)},${Math.round(c[1] * k)},${Math.round(c[2] * k)},${a})`;
+
+  // ================= a tiny orthographic renderer (painter's algorithm, no library) =================
+  const cv = $('cv'), g = cv.getContext('2d');
+  let W = 0, H = 0, DPR = 1;
+  function size() {
+    const r = cv.getBoundingClientRect(); DPR = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  const cam = { yaw: -0.55, pitch: 0.5, zoom: 1, panY: 0 };
+  const CEN = { x: CX, y: CY, z: CZ };
+  let ca, sa, cb, sb, S, ox, oy, device = false;
+  function setCam() {
+    ca = Math.cos(cam.yaw); sa = Math.sin(cam.yaw); cb = Math.cos(cam.pitch); sb = Math.sin(cam.pitch);
+    if (device) { CEN.x = CX; CEN.y = CY; CEN.z = U1.BH * 0.56; S = Math.min(W / 74, H / 72) * cam.zoom; }
+    else { CEN.x = CX; CEN.y = CY; CEN.z = CZ; S = Math.min(W / (COLS + 14), H / 13) * cam.zoom; }
+    ox = W / 2; oy = H / 2 + cam.panY * S;
+  }
+  // world (x right, y back, z up) → [screenX, screenY, depth]
+  function P(x, y, z) {
+    x -= CEN.x; y -= CEN.y; z -= CEN.z;
+    const xr = x * ca - y * sa, yr = x * sa + y * ca;
+    return [ox + xr * S, oy - (yr * sb + z * cb) * S, yr * cb - z * sb];
+  }
+  const LIGHT = (() => { const v = [-0.45, -0.6, 0.75], m = Math.hypot(...v); return v.map(c => c / m); })();
+  function lam(nx, ny, nz) { const xr = nx * ca - ny * sa, yr = nx * sa + ny * ca; return Math.max(0, xr * LIGHT[0] + yr * LIGHT[1] + nz * LIGHT[2]); }
+  const shade = (nx, ny, nz) => 0.4 + 0.6 * lam(nx, ny, nz);        // light is fixed to the camera
+  const soft = (nx, ny, nz) => 0.66 + 0.34 * lam(nx, ny, nz);       // for the white plastic body
+  const faceVisible = (nx, ny, nz) => ((nx * sa + ny * ca) * cb - nz * sb) < 0;
+  const FACES = [   // normal, 4 corners as [dx,dy,dz] with dz 0/1 = bottom/top of the voxel
+    [[1, 0, 0], [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]]],
+    [[-1, 0, 0], [[0, 1, 0], [0, 0, 0], [0, 0, 1], [0, 1, 1]]],
+    [[0, 1, 0], [[1, 1, 0], [0, 1, 0], [0, 1, 1], [1, 1, 1]]],
+    [[0, -1, 0], [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]]],
+    [[0, 0, 1], [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]]]
+  ];
+  function path(pts) { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let k = 1; k < pts.length; k++) g.lineTo(pts[k][0], pts[k][1]); g.closePath(); }
+  function quad(a, b, c, d, fill, stroke) { path([a, b, c, d]); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.stroke(); } }
+
+  // the print. colorFor(v, fresh) → [r,g,b]; zOff lifts it onto the printer's moving bed
+  function drawModel(n, colorFor, zOff = 0) {
+    const occ = new Set();
+    for (let i = 0; i < n; i++) occ.add(vox[i].x + ',' + vox[i].y + ',' + vox[i].l);
+    const has = (x, y, l) => occ.has(x + ',' + y + ',' + l);
+    const polys = [];
+    for (let i = 0; i < n; i++) {
+      const v = vox[i], z0 = zOf(v.l) + zOff, h = hOf(v.l), fresh = i >= n - 14;
+      for (const [nrm, corners] of FACES) {
+        const [nx, ny, nz] = nrm;
+        if (!faceVisible(nx, ny, nz)) continue;
+        if (nz === 1 ? has(v.x, v.y, v.l + 1) : (has(v.x + nx, v.y + ny, v.l))) continue;   // hidden by a neighbour
+        const pts = corners.map(([dx, dy, dz]) => P(v.x + dx, v.y + dy, z0 + dz * h));
+        const d = (pts[0][2] + pts[1][2] + pts[2][2] + pts[3][2]) / 4 - nz * 0.001;
+        polys.push([d, pts, colorFor(v, fresh), shade(nx, ny, nz)]);
+      }
+    }
+    polys.sort((a, b) => b[0] - a[0]);
+    g.lineWidth = 0.6;
+    for (const [, pts, c, k] of polys) { path(pts); g.fillStyle = rgb(c, k); g.fill(); g.strokeStyle = rgb(c, k * 0.97); g.stroke(); }
+  }
+  function drawSlicerPlate() {   // a dark build plate with a grid, plate name and number, like a slicer's 3D view
+    const h = 13.5, x0 = CX - h, x1 = CX + h, y0 = CY - h, y1 = CY + h, z = -0.02;
+    box3(x0, x1, y0, y1, -0.9, z, [40, 41, 45], { edge: 'rgba(0,0,0,.4)' });
+    const tl = P(x0, y1, z), tr = P(x1, y1, z), bl = P(x0, y0, z);
+    onFace(tl, tr, bl, 270, 270, () => {
+      g.fillStyle = '#2c2d31'; g.fillRect(0, 0, 270, 270);
+      g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 0.6;
+      for (let i = 10; i < 270; i += 10) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 270); g.moveTo(0, i); g.lineTo(270, i); g.stroke(); }
+      g.strokeStyle = 'rgba(255,255,255,.14)'; for (let i = 50; i < 270; i += 50) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 270); g.moveTo(0, i); g.lineTo(270, i); g.stroke(); }
+      g.save(); g.translate(135, 135); g.rotate(-0.12); g.fillStyle = 'rgba(255,255,255,.09)'; g.font = '700 22px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('3D printing weekly', 0, 8); g.restore();
+      g.fillStyle = '#ef6a2a'; g.font = '700 9px Inter, sans-serif'; g.textAlign = 'left'; g.fillText('2026', 4, -3);
+      g.textAlign = 'right'; g.font = '800 12px Inter, sans-serif'; g.fillText('01', 268, 282);
+      g.strokeStyle = '#d84a3a'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(4, 266); g.lineTo(40, 266); g.stroke();   // X axis
+      g.strokeStyle = '#4caf50'; g.beginPath(); g.moveTo(4, 266); g.lineTo(4, 230); g.stroke();                     // Y axis
+    });
+  }
+  // an axis-aligned box; rgb color, k = shading function; front(face) can paint details onto the -y face
+  function box3(x0, x1, y0, y1, z0, z1, col, opts = {}) {
+    const polys = [];
+    for (const [nrm, corners] of FACES) {
+      const [nx, ny, nz] = nrm; if (!faceVisible(nx, ny, nz)) continue;
+      const pts = corners.map(([dx, dy, dz]) => P(dx ? x1 : x0, dy ? y1 : y0, dz ? z1 : z0));
+      polys.push([(pts[0][2] + pts[2][2]) / 2, pts, (opts.k || shade)(nx, ny, nz), nrm]);
+    }
+    polys.sort((a, b) => b[0] - a[0]).forEach(([, p, k, nrm]) => {
+      quad(p[0], p[1], p[2], p[3], rgb(col, k), opts.edge || 'rgba(0,0,0,.25)');
+      if (opts.front && nrm[1] === -1) opts.front(x0, x1, z0, z1, y0, k);
+    });
+  }
+  // paint in 2D onto a flat face: maps local (u,v) in a w×h box onto the parallelogram p00 (top-left), p10 (top-right), p01 (bottom-left)
+  function onFace(p00, p10, p01, w, h, draw) {
+    g.save();
+    g.transform((p10[0] - p00[0]) / w, (p10[1] - p00[1]) / w, (p01[0] - p00[0]) / h, (p01[1] - p00[1]) / h, p00[0], p00[1]);
+    draw(); g.restore();
+  }
+  // a cylinder along x (spools). Draws visible side facets, then the visible end cap.
+  function cylX(xa, xb, cy, cz, r, col, cap, N = 44) {
+    const ring = x => Array.from({ length: N }, (_, i) => { const a = i / N * Math.PI * 2; return P(x, cy + Math.cos(a) * r, cz + Math.sin(a) * r); });
+    const A = ring(xa), B = ring(xb), facets = [];
+    for (let i = 0; i < N; i++) {
+      const a = (i + 0.5) / N * Math.PI * 2, ny = Math.cos(a), nz = Math.sin(a);
+      if (!faceVisible(0, ny, nz)) continue;
+      const j = (i + 1) % N;
+      facets.push([(A[i][2] + B[j][2]) / 2, [A[i], A[j], B[j], B[i]], shade(0, ny, nz)]);
+    }
+    facets.sort((p, q) => q[0] - p[0]).forEach(([, p, k]) => { path(p); g.fillStyle = rgb(col, k); g.fill(); g.strokeStyle = rgb(col, k); g.lineWidth = 0.8; g.stroke(); });
+    const capX = faceVisible(1, 0, 0) ? Math.max(xa, xb) : Math.min(xa, xb), nx = capX === Math.max(xa, xb) ? 1 : -1;
+    if (!faceVisible(nx, 0, 0)) return;
+    const C = capX === xa ? A : B;
+    path(C); g.fillStyle = rgb(cap || col, shade(nx, 0, 0)); g.fill();
+    return { cx: capX, cy, cz, r, k: shade(nx, 0, 0) };
+  }
+
+  // ================= the printer: a four-head toolchanger in the style of the Snapmaker U1 =================
+  // units ≈ 10 mm. Body 42 × 40 × 46, rounded vertical corners, glass door, dark top frame, four docked heads.
+  const U1 = { BW: 21, BD: 20, BH: 46, RC: 3.4, IW: 17.6, ID: 16.6, door: [-16, 15.6, 2.4, 35.6], screen: [6.2, 15.6, 37.8, 44.2], ZN: 19.5, RZ: 25.2 };
+  const WHITE = [241, 240, 236], DARK = [44, 44, 47], BLACK = [22, 22, 24], INNER = [66, 66, 72], YEL = [245, 190, 30], STEEL = [168, 170, 176], PEI = [182, 154, 96], KRAFT = [196, 164, 112], TUBE = [200, 196, 216];
+  const SPOOLS = [   // [side x sign, z center, filament tool]
+    [-1, 31, 0], [-1, 13, 1], [1, 31, 2], [1, 13, 3]
+  ];
+  function outline(inset = 0) {   // rounded rectangle in x/y, counter-clockwise, centred on the bed centre
+    const w = U1.BW - inset, d = U1.BD - inset, r = Math.max(0.2, U1.RC - inset), pts = [];
+    [[w - r, d - r, 0], [-w + r, d - r, 1], [-w + r, -d + r, 2], [w - r, -d + r, 3]].forEach(([x, y, q]) => {
+      for (let i = 0; i <= 6; i++) { const a = (q + i / 6) * Math.PI / 2; pts.push([CX + x + Math.cos(a) * r, CY + y + Math.sin(a) * r]); }
+    });
+    return pts;
+  }
+  const OUT = outline(), OUT2 = outline(1.3);
+  function drawSpool(sx, zc, tool) {
+    const xIn = CX + sx * U1.BW, yc = CY - U1.BD + 9.6, R = 8.4, col = FIL[tool];
+    const parts = [[xIn, xIn + sx * 0.5, R, KRAFT, KRAFT], [xIn + sx * 0.5, xIn + sx * 5.9, R - 1.2, col, col], [xIn + sx * 5.9, xIn + sx * 6.5, R, KRAFT, KRAFT]];
+    const towardCam = faceVisible(sx, 0, 0);
+    (towardCam ? parts : parts.slice().reverse()).forEach(([a, b, r, c, cap], i, arr) => {
+      const capInfo = cylX(a, b, yc, zc, r, c, cap);
+      if (capInfo && towardCam && i === arr.length - 1) {   // the outer flange face: rings, windows, hub
+        const k = capInfo.k, ring = (rr, st, lw) => { const pts = Array.from({ length: 40 }, (_, j) => { const t = j / 40 * Math.PI * 2; return P(capInfo.cx, yc + Math.cos(t) * rr, zc + Math.sin(t) * rr); }); path(pts); g.strokeStyle = st; g.lineWidth = lw; g.stroke(); };
+        ring(R - 0.35, rgb(KRAFT, k * 0.82), 1); ring(R * 0.62, rgb(KRAFT, k * 0.85), 0.8);
+        for (let w = 0; w < 4; w++) {   // the four windows you see the filament through
+          const t0 = w * Math.PI / 2 + 0.35, t1 = t0 + 0.85, pts = [];
+          for (let s = 0; s <= 6; s++) { const t = t0 + (t1 - t0) * s / 6; pts.push(P(capInfo.cx, yc + Math.cos(t) * (R - 1.4), zc + Math.sin(t) * (R - 1.4))); }
+          for (let s = 6; s >= 0; s--) { const t = t0 + (t1 - t0) * s / 6; pts.push(P(capInfo.cx, yc + Math.cos(t) * (R * 0.66), zc + Math.sin(t) * (R * 0.66))); }
+          path(pts); g.fillStyle = rgb(col, k * 0.9); g.fill();
+        }
+        const hub = Array.from({ length: 28 }, (_, j) => { const t = j / 28 * Math.PI * 2; return P(capInfo.cx + sx * 0.25, yc + Math.cos(t) * 1.9, zc + Math.sin(t) * 1.9); });
+        path(hub); g.fillStyle = rgb([236, 236, 232], k); g.fill(); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 1; g.stroke();
+      }
+    });
+  }
+  // one toolhead: black body, yellow side trims, filament dot, hot-surface sticker, orange latch knob, tube coupler
+  function drawHead(i, x, y, z0, z1) {
+    box3(x - 2.2, x + 2.2, y - 1.6, y + 1.6, z0, z1, BLACK, { front: (a, b, c, e, yy, k) => {
+      onFace(P(a, yy, e), P(b, yy, e), P(a, yy, c), 44, 74, () => {
+        g.fillStyle = rgb(YEL, k); g.fillRect(0, 0, 3, 74); g.fillRect(41, 0, 3, 74);
+        g.fillStyle = rgb([235, 235, 235], k); g.fillRect(16, 9, 12, 8);
+        g.fillStyle = rgb(FIL[i], k); g.beginPath(); g.arc(22, 27, 3.4, 0, 6.3); g.fill();
+        g.fillStyle = rgb(YEL, k); g.beginPath(); g.moveTo(22, 40); g.lineTo(29, 52); g.lineTo(15, 52); g.closePath(); g.fill();
+        g.fillStyle = rgb([20, 20, 20], k); g.font = 'bold 9px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('!', 22, 51);
+        g.fillStyle = rgb([58, 58, 62], k); for (let s = 0; s < 4; s++) g.fillRect(9, 58 + s * 3.4, 26, 1.6);
+        g.fillStyle = rgb([235, 235, 235], k); g.font = 'bold 7px Inter, sans-serif'; g.fillText(String(i + 1), 22, 72);
+      });
+    } });
+    box3(x - 2.0, x - 0.9, y - 1.9, y - 0.8, z1 - 1.4, z1 - 0.3, [240, 132, 30]);    // orange latch knob
+    box3(x - 0.55, x + 0.55, y - 0.55, y + 0.55, z1, z1 + 0.9, [26, 26, 28]);         // tube coupler
+  }
+  // a PTFE loop rising from a head: black sleeves near the bottom; upperOnly draws just the part above the top frame
+  function drawTube(x, y, zBase, upperOnly) {
+    const legs = 1.1, top = U1.BH + 12.5, pts = [];
+    for (let s = 0; s <= 14; s++) pts.push([x - legs, y, zBase + (top - legs - zBase) * s / 14]);
+    for (let s = 0; s <= 12; s++) { const a = Math.PI - s / 12 * Math.PI; pts.push([x + Math.cos(a) * legs, y, top - legs + Math.sin(a) * legs]); }
+    for (let s = 14; s >= 0; s--) pts.push([x + legs, y, zBase + (top - legs - zBase) * s / 14]);
+    const runs = []; let cur = [];
+    pts.forEach(p => { if (!upperOnly || p[2] >= U1.BH - 0.2) cur.push(P(...p)); else if (cur.length) { runs.push(cur); cur = []; } });
+    if (cur.length) runs.push(cur);
+    const stroke = (run, st, lw) => { g.beginPath(); g.moveTo(run[0][0], run[0][1]); run.forEach(p => g.lineTo(p[0], p[1])); g.strokeStyle = st; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); };
+    runs.forEach(run => { if (run.length < 2) return; stroke(run, 'rgba(30,30,36,.95)', S * 0.6); stroke(run, rgb(TUBE), S * 0.38); stroke(run, 'rgba(255,255,255,.35)', S * 0.1); });
+    if (!upperOnly) [[x - legs, zBase + 0.9, zBase + 5], [x + legs, zBase + 0.9, zBase + 5]].forEach(([xx, a, b]) => {   // black sleeves
+      const p = P(xx, y, a), q = P(xx, y, b); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.strokeStyle = '#141416'; g.lineWidth = S * 0.72; g.lineCap = 'round'; g.stroke();
+    });
+  }
+  const DOCK_DX = [-8.1, -2.7, 2.7, 8.1];
+  const DOCK_Y = () => CY + U1.ID - 3.0;              // nozzle axis of a docked head
+  // the whole printer. st = { x, y: nozzle position, carried: head on the carriage (or null), v: voxel being printed, hot }
+  function drawPrinter(n, st, colorFor) {
+    const v = st.v;
+    const { BW, BD, BH, IW, ID, ZN, RZ } = U1;
+    const xL = CX - IW, xR = CX + IW, yF = CY - ID, yB = CY + ID;
+    const layerTop = v ? zOf(v.l) + hOf(v.l) : (n ? zOf(vox[n - 1].l) + hOf(vox[n - 1].l) : 0);
+    const bedZ = ZN - layerTop;                         // the bed drops one layer at a time; the nozzle stays put
+    const tool = st.carried;
+    // 1. spools on the far side (they stick out past the body's silhouette)
+    SPOOLS.filter(([sx]) => !faceVisible(sx, 0, 0)).forEach(s => drawSpool(...s));
+    // 2. the inside of the enclosure
+    const inner = [[[xL, yB, 1], [xR, yB, 1], [xR, yB, BH], [xL, yB, BH], [0, -1, 0]],
+                   [[xL, yF, 1], [xL, yB, 1], [xL, yB, BH], [xL, yF, BH], [1, 0, 0]],
+                   [[xR, yB, 1], [xR, yF, 1], [xR, yF, BH], [xR, yB, BH], [-1, 0, 0]],
+                   [[xL, yF, 1], [xR, yF, 1], [xR, yB, 1], [xL, yB, 1], [0, 0, 1]]];
+    inner.forEach(([a, b, c, d, nrm]) => { if (faceVisible(...nrm)) quad(P(...a), P(...b), P(...c), P(...d), rgb(INNER, shade(...nrm) * 1.1)); });
+    // vent slots on the back wall + two Z rods
+    for (let i = 0; i < 9; i++) { const x = CX - 6 + i * 1.5; quad(P(x, yB - 0.05, 8), P(x + 0.7, yB - 0.05, 8), P(x + 0.7, yB - 0.05, 15), P(x, yB - 0.05, 15), 'rgba(0,0,0,.45)'); }
+    [CX - 13, CX + 13].forEach(x => box3(x - 0.3, x + 0.3, yB - 2.4, yB - 1.8, 1, BH - 2, STEEL));
+    // 3. bed: black carrier + gold textured PEI sheet, riding at bedZ
+    box3(CX - 14.4, CX + 14.4, CY - 14.4, CY + 14.4, bedZ - 1.6, bedZ - 0.45, BLACK);
+    box3(CX - 13.6, CX + 13.6, CY - 13.6, CY + 13.6, bedZ - 0.45, bedZ, PEI, { edge: 'rgba(80,60,20,.45)' });
+    const t0 = P(CX - 13.6, CY - 13.6, bedZ), t1 = P(CX + 13.6, CY - 13.6, bedZ), t2 = P(CX - 13.6, CY + 13.6, bedZ);
+    onFace(t2, P(CX + 13.6, CY + 13.6, bedZ), t0, 272, 272, () => {   // PEI speckle + build-volume print on the sheet
+      for (let i = 0; i < 260; i++) { const x = (i * 97) % 272, y = (i * 61 + (i >> 3) * 13) % 272; g.fillStyle = i % 2 ? 'rgba(255,240,200,.16)' : 'rgba(60,40,10,.14)'; g.fillRect(x, y, 2, 2); }
+      g.strokeStyle = 'rgba(200,30,30,.8)'; g.lineWidth = 2; g.beginPath(); g.moveTo(14, 258); g.lineTo(150, 258); g.stroke();
+      g.fillStyle = 'rgba(50,36,12,.55)'; g.font = '600 8px Inter, sans-serif'; g.textAlign = 'right'; g.fillText('PEI Coated PLATE · 270 × 270 mm', 262, 252);
+    });
+    // 4. the print, sitting on the bed
+    if (n) drawModel(n, colorFor, bedZ);
+    // 5. the dock row on the back wall: brackets with orange latch pins; the head on the carriage leaves its slot empty
+    const yIn = DOCK_Y(), z0 = ZN + 0.9, z1 = ZN + 8.3;
+    DOCK_DX.forEach((dx, i) => {
+      const x = CX + dx;
+      box3(x - 2.45, x + 2.45, yIn + 1.6, yB, ZN + 0.2, ZN + 9.4, DARK);
+      box3(x + 1.0, x + 1.9, yIn + 1.1, yIn + 2.0, ZN + 9.4, ZN + 10.1, [240, 132, 30]);
+    });
+    DOCK_DX.forEach((dx, i) => { if (st.carried !== i) drawHead(i, CX + dx, yIn, z0, z1); });
+    DOCK_DX.forEach((dx, i) => { if (st.carried !== i) drawTube(CX + dx, yIn, z1 + 0.9); });
+    // 6. CoreXY motion: Y rails on the side walls, the black twin-rod X beam, the carried head, the white carriage
+    const nx = st.x, ny = st.y, by = ny - 2.6;
+    [xL + 0.7, xR - 0.7].forEach(x => box3(x - 0.5, x + 0.5, yF + 1, yB - 1, RZ - 0.5, RZ + 0.5, DARK));
+    box3(xL + 0.7, xR - 0.7, by - 0.95, by - 0.35, RZ + 0.1, RZ + 0.7, [34, 34, 37]);
+    box3(xL + 0.7, xR - 0.7, by + 0.35, by + 0.95, RZ + 0.1, RZ + 0.7, [34, 34, 37]);
+    if (tool !== null && tool !== undefined) {
+      drawHead(tool, nx, ny, z0, z1);
+      drawTube(nx, ny, z1 + 0.9);
+      const tip = P(nx, ny, ZN), l = P(nx - 0.45, ny, ZN + 0.9), r = P(nx + 0.45, ny, ZN + 0.9);
+      g.beginPath(); g.moveTo(l[0], l[1]); g.lineTo(r[0], r[1]); g.lineTo(tip[0], tip[1]); g.closePath(); g.fillStyle = '#c9a44a'; g.fill();   // brass nozzle
+      if (st.hot) {
+        const rg = g.createRadialGradient(tip[0], tip[1], 0, tip[0], tip[1], S * 1.2);
+        rg.addColorStop(0, 'rgba(255,230,190,.6)'); rg.addColorStop(1, 'rgba(255,230,190,0)'); g.fillStyle = rg; g.beginPath(); g.arc(tip[0], tip[1], S * 1.2, 0, 6.3); g.fill();
+      }
+    }
+    box3(nx - 2.3, nx + 2.3, ny - 3.7, ny - 1.6, ZN + 3.4, RZ + 1.7, WHITE, { k: soft, front: (a, b, c, e, y, k) => {   // white carriage, yellow button
+      onFace(P(a, y, e), P(b, y, e), P(a, y, c), 46, 53, () => {
+        g.fillStyle = rgb(YEL, k); g.beginPath(); g.arc(23, 32, 9.5, 0, 6.3); g.fill();
+        g.strokeStyle = rgb([205, 150, 20], k); g.lineWidth = 1.6; g.stroke();
+        g.fillStyle = rgb([255, 225, 120], k); g.beginPath(); g.arc(20, 29, 3, 0, 6.3); g.fill();
+        g.fillStyle = rgb([150, 150, 150], k); g.font = '600 4.5px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('3DPW', 23, 10);
+      });
+    } });
+    // 7. the shell: rounded white sides (door cut out of the front), then the dark top frame
+    const segs = [];
+    for (let i = 0; i < OUT.length; i++) {
+      const a = OUT[i], b = OUT[(i + 1) % OUT.length], ex = b[0] - a[0], ey = b[1] - a[1], m = Math.hypot(ex, ey) || 1, nrm = [ey / m, -ex / m, 0];
+      if (faceVisible(...nrm)) segs.push([a, b, nrm]);
+    }
+    segs.forEach(([a, b, nrm]) => {
+      const pts = [P(a[0], a[1], 0), P(b[0], b[1], 0), P(b[0], b[1], BH), P(a[0], a[1], BH)];
+      const k = soft(...nrm);
+      if (nrm[1] < -0.9999 && Math.abs(b[0] - a[0]) > 10) {   // the flat front (not a corner facet): cut the door opening out of it
+        const [d0, d1, dz0, dz1] = U1.door;
+        g.beginPath(); pts.forEach((p, j) => j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath();
+        const y = CY - BD, h = [P(CX + d0, y, dz0), P(CX + d0, y, dz1), P(CX + d1, y, dz1), P(CX + d1, y, dz0)];
+        g.moveTo(h[0][0], h[0][1]); h.slice(1).forEach(p => g.lineTo(p[0], p[1])); g.closePath();
+        g.fillStyle = rgb(WHITE, k); g.fill('evenodd');
+      } else { path(pts); g.fillStyle = rgb(WHITE, k); g.fill(); g.strokeStyle = rgb(WHITE, k); g.lineWidth = 0.8; g.stroke(); }
+    });
+    // a thin dark foot line
+    segs.forEach(([a, b]) => { const p = P(a[0], a[1], 0.5), q = P(b[0], b[1], 0.5), r0 = P(b[0], b[1], 0), s0 = P(a[0], a[1], 0); quad(s0, r0, q, p, 'rgba(0,0,0,.35)'); });
+    // top frame: white lip, dark frame, open middle
+    const ring = (poly, holeX, holeY, fill) => {
+      g.beginPath(); poly.forEach((p, j) => { const q = P(p[0], p[1], BH); j ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }); g.closePath();
+      const h = [P(CX - holeX, CY - holeY, BH), P(CX - holeX, CY + holeY, BH), P(CX + holeX, CY + holeY, BH), P(CX + holeX, CY - holeY, BH)];
+      g.moveTo(h[0][0], h[0][1]); h.slice(1).forEach(p => g.lineTo(p[0], p[1])); g.closePath(); g.fillStyle = fill; g.fill('evenodd');
+    };
+    ring(OUT, IW, ID, rgb(WHITE, soft(0, 0, 1)));
+    ring(OUT2, IW, ID, rgb(DARK, shade(0, 0, 1)));
+    // four corner screws on the top frame
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => { const p = P(CX + sx * (BW - 2.1), CY + sy * (BD - 2.1), BH); g.fillStyle = '#18181a'; g.beginPath(); g.ellipse(p[0], p[1], S * 0.35, S * 0.35 * sb, 0, 0, 6.3); g.fill(); });
+    // 8. door: black bezel, smoked glass, handle; then the touchscreen and the wordmark
+    if (faceVisible(0, -1, 0)) {
+      const y = CY - BD - 0.02, [d0, d1, dz0, dz1] = U1.door;
+      const c = [P(CX + d0, y, dz1), P(CX + d1, y, dz1), P(CX + d1, y, dz0), P(CX + d0, y, dz0)];
+      quad(...c, 'rgba(18,22,26,.30)');
+      onFace(c[0], c[1], c[3], 100, 100, () => {   // reflections
+        const gr = g.createLinearGradient(0, 0, 100, 100); gr.addColorStop(0, 'rgba(255,255,255,.10)'); gr.addColorStop(0.3, 'rgba(255,255,255,0)'); gr.addColorStop(0.55, 'rgba(255,255,255,.06)'); gr.addColorStop(0.62, 'rgba(255,255,255,0)');
+        g.fillStyle = gr; g.fillRect(0, 0, 100, 100);
+      });
+      path(c); g.strokeStyle = '#111113'; g.lineWidth = S * 0.9; g.lineJoin = 'round'; g.stroke();
+      const hA = P(CX + d1 - 0.3, y - 0.3, 16.5), hB = P(CX + d1 - 0.3, y - 0.3, 21.5);
+      g.beginPath(); g.moveTo(hA[0], hA[1]); g.lineTo(hB[0], hB[1]); g.strokeStyle = '#2a2a2d'; g.lineWidth = S * 0.7; g.lineCap = 'round'; g.stroke();
+      const [s0, s1, sz0, sz1] = U1.screen, k = soft(0, -1, 0);
+      const sc = [P(CX + s0, y, sz1), P(CX + s1, y, sz1), P(CX + s0, y, sz0)];
+      onFace(sc[0], sc[1], sc[2], 190, 128, () => drawScreen(v, tool, k));
+      onFace(P(CX - BW + 3, y, 43.6), P(CX - BW + 15, y, 43.6), P(CX - BW + 3, y, 41.6), 240, 40, () => {
+        g.fillStyle = rgb([95, 95, 98], k); g.font = '600 26px Inter, sans-serif'; g.textAlign = 'left'; g.fillText('3D Printing Weekly', 0, 30);
+      });
+    }
+    // 9. spools on the near side, then the PTFE loops over the top
+    SPOOLS.filter(([sx]) => faceVisible(sx, 0, 0)).forEach(s => drawSpool(...s));
+    DOCK_DX.forEach((dx, i) => { if (st.carried !== i) drawTube(CX + dx, yIn, z1 + 0.9, true); });   // the loops above the top frame
+    if (tool !== null && tool !== undefined) drawTube(nx, ny, z1 + 0.9, true);
+  }
+  // the touchscreen on the front: status bar, the four loaded filaments, live layer and progress
+  function drawScreen(v, tool, k) {
+    g.fillStyle = '#0c0c0e'; g.beginPath(); g.roundRect(0, 0, 190, 128, 8); g.fill();
+    g.fillStyle = '#1b1d24'; g.beginPath(); g.roundRect(8, 8, 174, 112, 5); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.55)'; g.font = '600 8px Inter, sans-serif'; g.textAlign = 'left'; g.fillText('215°C   60°C', 16, 21); g.textAlign = 'right'; g.fillText('◉  ⌁', 174, 21);
+    FIL.forEach((c, i) => { const x = 66 + i * 30; g.fillStyle = rgb(c); g.beginPath(); g.arc(x, 42, 7, 0, 6.3); g.fill(); if (v && i === tool) { g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); } g.fillStyle = 'rgba(255,255,255,.5)'; g.font = '600 6px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('PLA', x, 58); });
+    [24, 46, 68].forEach(y => { g.fillStyle = '#2b2e38'; g.beginPath(); g.roundRect(16, y + 6, 26, 18, 4); g.fill(); });
+    const p = printed / vox.length, l = v ? v.l + 1 : (printState === 'done' ? NL : 0);
+    g.fillStyle = '#fff'; g.font = '700 13px Inter, sans-serif'; g.textAlign = 'left'; g.fillText(v ? `Layer ${l}/${NL}` : 'Ready', 54, 82);
+    g.fillStyle = 'rgba(255,255,255,.55)'; g.font = '600 8px Inter, sans-serif'; g.fillText(v ? DECKS[v.l].week.replace('2026-', '') + ' · ' + dateShort(DECKS[v.l].date) : "Let's print 2026", 54, 95);
+    g.fillStyle = '#2b2e38'; g.beginPath(); g.roundRect(54, 102, 112, 6, 3); g.fill();
+    g.fillStyle = '#7c8cff'; g.beginPath(); g.roundRect(54, 102, Math.max(6, 112 * p), 6, 3); g.fill();
+    g.fillStyle = '#fff'; g.font = '700 9px Inter, sans-serif'; g.textAlign = 'right'; g.fillText(Math.round(p * 100) + '%', 174, 82);
+  }
+
+  // ================= state: the print runs on its own; the four tabs are just views of it =================
+  let view = 'prepare', sliced = false, slicing = false, printState = 'idle';   // idle | printing | done
+  let previewTop = NL, printed = 0, paused = false, lastT = 0, holdUntil = 0, booted = false;
+  const side = $('side');
+  const CAMS = { prepare: { yaw: -0.5, pitch: 0.55, zoom: 1, panY: 0 }, preview: { yaw: -0.5, pitch: 0.55, zoom: 1, panY: 0 },
+                 device: { yaw: -0.3, pitch: 0.2, zoom: 1.04, panY: 0 }, project: { yaw: -0.45, pitch: 0.42, zoom: 1.12, panY: 0.35 } };
+  const FNAME = ['Weekly PLA White', 'Weekly PLA Orange', 'Weekly PLA Sky Blue', 'Weekly PLA Yellow'];
+  const FIL_CSS = FIL.map(c => rgb(c));
+  const toolVox = [0, 0, 0, 0]; vox.forEach(v => toolVox[toolOf(v)]++);
+
+  // ---- sidebars
+  const f = (k, v, u = '') => `<div class="f"><span>${k}</span><b>${v}<i>${u}</i></b></div>`;
+  const PTABS = {
+    Quality: [['Layer height', [['Layer height', '1', 'week'], ['First layer', dateShort(DECKS[0].date), ''], ['Layers', NL, 'decks']]],
+              ['Line width', [['Lines', fmt(T.bullets), 'bullets'], ['Filament', fmt(T.words), 'words'], ['Slides', fmt(T.slides), '']]]],
+    Strength: [['Walls', [['Wall loops', fmt(T.topics), 'topics'], ['Top shells', corner('builder-spotlight'), 'spotlights'], ['Bottom shells', corner('quick-tip'), 'quick tips']]],
+               ['Infill', [['Sparse infill', fmt(T.slides), 'slides'], ['Pattern', 'Thursdays', '']]]],
+    Speed: [['Print speed', [['Rate', '1', 'deck / week'], ['Start', '8 PM', 'EST'], ['Talk time', '~20', 'min']]]],
+    Support: [['Support', [['Hearts', fmt(T.hearts), ''], ['Weeks with hearts', T.heartWeeks, ''], ['Your hearts', myHearts || '—', 'this device']]]],
+    Multimaterial: [['Toolchanger', [['Heads', '4', 'T1–T4'], [brands[0][0] + ' mentions', brands[0][1], ''], [brands[1][0] + ' mentions', brands[1][1], ''], ['Printers named', T.printers, '']]]],
+    Others: [['Output', [['Links', fmt(T.links), ''], ['Websites', fmt(T.sites), ''], ['Videos', fmt(T.videos), ''], ['Robotics Corners', corner('robotics-corner'), ''], ['AI Corners', corner('ai-corner'), '']]]]
+  };
+  let ptab = 'Quality';
+  function sideSettings() {
+    side.innerHTML = `
+      <div class="sh"><span class="ic">▣</span>Printer<span class="r">≋ ⚙</span></div>
+      <div class="sb">
+        <div class="card"><div class="pr"><svg class="mini" viewBox="0 0 34 34"><rect x="4" y="6" width="26" height="24" rx="4" fill="#eee"/><rect x="8" y="12" width="18" height="15" fill="#222"/><rect x="9" y="2" width="2" height="6" fill="#999"/><rect x="14" y="2" width="2" height="6" fill="#999"/><rect x="19" y="2" width="2" height="6" fill="#999"/><rect x="24" y="2" width="2" height="6" fill="#999"/><rect x="11" y="22" width="12" height="4" fill="#ef6c1f"/></svg><b>Weekly Toolchanger<br><span style="color:var(--muted);font-weight:500">4 heads · 0.4 nozzle</span></b></div>
+          <div class="va">Variant<b>0.4</b>Hardened</div></div>
+        <div class="nz"><span class="lab">Nozzle</span>${[1, 2, 3, 4].map(i => `<div><b>T${i}</b> 0.4 <span>Standard</span></div>`).join('')}</div>
+      </div>
+      <div class="sh"><span class="ic">◍</span>Filament<span class="r">⚙</span></div>
+      <div class="sb"><div class="fl">${FIL.map((c, i) => `<div><span class="n" style="background:${FIL_CSS[i]}">${i + 1}</span><span class="v">${FNAME[i].replace('Weekly ', '')}</span></div>`).join('')}</div>
+        <div class="addmix">＋ Add Mixed Filament</div></div>
+      <div class="sh"><span class="ic">◈</span>Process<span class="seg"><span class="on">Global</span><span>Objects</span></span></div>
+      <div class="preset">⌄ 1 week Standard @Weekly Toolchanger (0.4 nozzle)</div>
+      <div class="ptabs">${Object.keys(PTABS).map(k => `<button data-p="${k}" class="${k === ptab ? 'on' : ''}">${k}</button>`).join('')}</div>
+      <div id="pbody">${PTABS[ptab].map(([h, rows]) => `<div class="grp"><h4>${h}</h4>${rows.map(r => f(...r)).join('')}</div>`).join('')}</div>`;
+    side.querySelectorAll('.ptabs button').forEach(b => b.onclick = () => { ptab = b.dataset.p; sideSettings(); });
+  }
+  function sideDevice() {
+    if (printState === 'done') curLayer = NL - 1;
+    const p = printed / vox.length, d = DECKS[Math.max(0, curLayer)];
+    const st = printState === 'printing' ? (paused ? 'Paused' : chg ? 'Changing tool' : 'Printing') : printState === 'done' ? 'Finished' : 'Idle';
+    side.innerHTML = `
+      <div class="sh"><span class="ic">▣</span>Weekly Toolchanger<span class="r">● online</span></div>
+      <div class="sb"><div class="kv"><div><span>Status</span><b id="dvSt">${st}</b></div><div><span>Progress</span><b id="dvPct">${Math.round(p * 100)}%</b></div>
+        <div><span>Layer</span><b id="dvLay">${printState === 'idle' ? '—' : Math.max(1, curLayer + 1) + ' / ' + NL}</b></div><div><span>Deck</span><b id="dvWk">${printState === 'idle' ? '—' : d.week.replace('2026-', '')}</b></div>
+        <div><span>Nozzle</span><b>${printState === 'printing' ? '215' : '28'} °C</b></div><div><span>Bed</span><b>${printState === 'printing' ? '60' : '27'} °C</b></div></div>
+        <div class="bar2"><i id="dvBar" style="width:${(p * 100).toFixed(1)}%"></i></div></div>
+      <div class="sh"><span class="ic">◍</span>Toolheads</div>
+      <div class="sb dev">${FIL.map((c, i) => `<div class="slot${carried === i ? ' on' : ''}" data-t="${i}"><i style="background:${FIL_CSS[i]}"></i>T${i + 1} · ${FNAME[i].replace('Weekly ', '')}<small>${carried === i ? 'on carriage' : 'docked'}</small></div>`).join('')}</div>
+      <div class="sh"><span class="ic">◈</span>Regulars this year</div>
+      <div class="sb"><div class="kv"><div><span>Quick Tips</span><b>${corner('quick-tip')}</b></div><div><span>Builder Spotlights</span><b>${corner('builder-spotlight')}</b></div>
+        <div><span>Robotics Corners</span><b>${corner('robotics-corner')}</b></div><div><span>AI Corners</span><b>${corner('ai-corner')}</b></div></div></div>
+      ${printState === 'printing' ? '' : `<div class="btnrow"><button class="bigbtn" id="sideGo">${printState === 'done' ? '↺ Print it again' : sliced ? 'Print plate' : 'Slice plate'}</button></div>`}`;
+    const go = $('sideGo'); if (go) go.onclick = () => sliced ? startPrint() : slice();
+  }
+  function sideProject() {
+    side.innerHTML = `
+      <div class="sh"><span class="ic">▤</span>Objects<span class="r">${NL} layers</span></div>
+      <div class="sb"><div style="font-weight:700;margin-bottom:8px">2026.3mf · one layer per deck</div>
+        <div class="decks">${DECKS.map((d, i) => `<a href="week.html?week=${d.week}"><b>L${i + 1}</b><span>${esc(d.title)}<br><span style="color:var(--muted)">${dateShort(d.date)} · ${d.topics} topics</span></span></a>`).join('')}</div></div>
+      <div class="btnrow"><a class="bigbtn" href="recap-2026.html">Watch the 2026 film</a><a class="bigbtn sec" href="recap-2026.html#decks">All ${T.decks} decks</a></div>`;
+  }
+  let sideKey = '';
+  function refreshSide(force) {
+    const key = view === 'device' ? 'device:' + printState + ':' + sliced + ':' + carried + ':' + paused + ':' + (chg ? 1 : 0) : view === 'project' ? 'project' : 'settings';
+    if (!force && key === sideKey) return; sideKey = key;
+    if (view === 'device') sideDevice(); else if (view === 'project') sideProject(); else sideSettings();
+  }
+
+  // ---- views
+  function showStats() {
+    const st = $('stats');
+    const items = [[T.decks, 'decks'], [T.topics, 'topics'], [T.slides, 'slides'], [T.printers, 'printers'], [T.links, 'links'], [T.hearts, 'hearts']];
+    st.innerHTML = items.map(([n, l]) => `<div><b class="cnt" data-n="${n}">0</b><span>${l}</span></div>`).join('') +
+      `<div class="me"><b>${myHearts ? fmt(myHearts) : '♥'}</b><span>${myHearts ? 'your hearts, on this device' : 'next year, tap the hearts'}</span></div>`;
+    st.querySelectorAll('.cnt').forEach(el => { const o = { v: 0 }; gsap.to(o, { v: +el.dataset.n, duration: 1.4, ease: 'power3.out', onUpdate: () => el.textContent = fmt(Math.round(o.v)) }); });
+    gsap.fromTo('#done .head', { y: -10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 });
+  }
+  function updateHud() {
+    const show = (id, on, disp = 'block') => { $(id).style.display = on ? disp : 'none'; };
+    const printing = printState === 'printing';
+    show('lcd', printing && view !== 'device' ? true : printing);
+    const L = $('lcd').style;   // Device: top-left. Other tabs: bottom-right, clear of the legend and the layer slider
+    if (view === 'device') { L.left = '16px'; L.right = 'auto'; L.top = '54px'; L.bottom = 'auto'; }
+    else { L.left = 'auto'; L.right = '60px'; L.top = 'auto'; L.bottom = '16px'; }
+    document.querySelector('.tools').style.display = view === 'device' ? 'none' : '';
+    show('deck', printing && view === 'device');
+    show('count', printing && view === 'device', 'flex');
+    const doneOn = view === 'project' || (view === 'device' && printState === 'done');
+    if (doneOn && $('done').style.display !== 'block') { show('done', true); showStats(); } else if (!doneOn) show('done', false);
+    $('doneK').textContent = printState === 'done' ? `PRINT COMPLETE · ${NL} / ${NL} LAYERS` : `PROJECT · 2026.3MF · ${NL} LAYERS`;
+    $('doneH').textContent = printState === 'done' ? '2026, printed.' : 'Our 2026, as a print.';
+    $('slider').style.display = view === 'preview' && sliced && !slicing ? 'flex' : 'none';
+    $('legend').style.display = view === 'preview' && sliced && !slicing ? 'block' : 'none';
+    const hint = view === 'preview' && !sliced && !slicing ? 'Slice the plate to see the layer preview'
+      : view === 'device' && printState === 'idle' ? (sliced ? 'Press Print to start' : 'Slice the plate, then press Print') : '';
+    $('hint').textContent = hint; $('hint').style.display = hint ? 'block' : 'none';
+    $('view').classList.toggle('dev', view === 'device');
+    $('sliceBtn').disabled = slicing || printState === 'printing';
+    $('printBtn').disabled = !sliced || slicing || printState === 'printing';
+    $('printBtn').querySelector('span').textContent = printState === 'printing' ? 'Printing…' : printState === 'done' ? 'Print again' : 'Print';
+  }
+  function setView(v) {
+    if (!CAMS[v]) return;
+    Object.assign(CAMS[view], { yaw: cam.yaw, pitch: cam.pitch, zoom: cam.zoom, panY: cam.panY });
+    view = v; Object.assign(cam, CAMS[v]);
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.v === v));
+    refreshSide(true); updateHud(); idleSpin = performance.now() + 600;
+    if (v === 'preview' && !sliced && !slicing) slice();   // like a real slicer: opening Preview slices the plate
+  }
+  document.querySelectorAll('.tab').forEach(t => t.onclick = () => setView(t.dataset.v));
+
+  // ---- boot: press any key → a terminal "opens" the year → the slicer window
+  const boot = $('boot');
+  function startBoot() {
+    if (booted) return; booted = true;
+    Music.start(0.75);
+    $('press').style.display = 'none'; const term = $('term'); term.style.display = 'block';
+    const now = new Date(), pad = (s, n) => (s + ' '.repeat(n)).slice(0, n);
+    const lines = [
+      ['dim', `Last login: ${now.toDateString()} ${now.toTimeString().slice(0, 8)} on ttys2026`],
+      ['', `max@3dprintingweekly ~ % slicer --open 2026.3mf`], ['', ''],
+      ['ok', `Your year of 3D printing is ready.`], ['', ''],
+      ['', `  ✓ ${pad(`reading ${NL} decks`, 28)}${dateShort(DECKS[0].date)} – ${dateShort(DECKS[NL - 1].date)}`],
+      ['', `  ✓ ${pad(`counting ${fmt(T.topics)} topics`, 28)}${fmt(T.slides)} slides`],
+      ['', `  ✓ ${pad(`tracing ${fmt(T.links)} links`, 28)}${fmt(T.sites)} websites`],
+      ['', `  ✓ ${pad(`loading ${T.printers} printers`, 28)}${brands[0][0]} vs ${brands[1][0]}`],
+      ['', `  ✓ ${pad(`collecting ${fmt(T.hearts)} hearts`, 28)}${T.heartWeeks} weeks`],
+      ['', `  ✓ ${pad(`building 2026.3mf`, 28)}${NL} layers`], ['', ''],
+      ['dim', `  opening Year Slicer…`]
+    ];
+    let i = 0, html = '';
+    const tick = () => {
+      if (i < lines.length) {
+        const [cls, txt] = lines[i++];
+        html += (cls ? `<span class="${cls}">${esc(txt)}</span>` : esc(txt)) + '\n';
+        term.innerHTML = html + '<span class="cursor"></span>';
+        setTimeout(tick, reduce ? 30 : (txt ? 230 : 120));
+      } else setTimeout(openApp, reduce ? 100 : 700);
+    };
+    tick();
+  }
+  function openApp() {
+    $('app').setAttribute('aria-hidden', 'false');
+    gsap.to(boot, { opacity: 0, duration: 0.6, onComplete: () => boot.remove() });
+    gsap.fromTo('#app', { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.8, ease: 'expo.out' });
+    size(); setView('prepare');
+  }
+  boot.addEventListener('click', startBoot);
+
+  // ---- slice: progress + a log, then the layer preview
+  function slice() {
+    if (slicing || printState === 'printing') return;
+    slicing = true; if (view !== 'prepare' && view !== 'preview') setView('prepare'); updateHud();
+    const log = $('log'), prog = $('prog'); prog.style.display = 'block'; log.textContent = '';
+    const steps = [`Generating perimeters…  ${fmt(T.topics)} topics`, `Generating infill…      ${fmt(T.slides)} slides`, `Laying out lines…       ${fmt(T.bullets)} bullets`,
+      `Planning travel…        ${fmt(T.links)} links`, `Adding supports…        ${fmt(T.hearts)} hearts`, `Exporting…              2026.gcode`];
+    gsap.set('#prog .bar i', { width: 0 });
+    const tl = gsap.timeline({ onComplete: () => {
+      prog.style.display = 'none'; slicing = false; sliced = true; setView('preview'); previewTop = 0;
+      gsap.to({ v: 0 }, { v: NL, duration: reduce ? 0.1 : 2.4, ease: 'power2.inOut', onUpdate() { previewTop = this.targets()[0].v; } });
+      setTimeout(() => { log.textContent = ''; }, 2200);
+    } });
+    steps.forEach((s, k) => tl.call(() => { log.textContent += s + '\n'; $('prog').querySelector('.t').textContent = s.split('…')[0] + '…'; }, null, k * 0.42)
+      .to('#prog .bar i', { width: ((k + 1) / steps.length * 100) + '%', duration: 0.4, ease: 'none' }, k * 0.42));
+  }
+  $('legendRows').innerHTML = FIL.map((c, i) => `<div><i style="background:${FIL_CSS[i]}"></i>T${i + 1} ${FNAME[i].replace('Weekly PLA ', '')}<small>${Math.round(toolVox[i] / vox.length * 100)}%</small></div>`).join('');
+  // the layer slider can be dragged
+  (() => {
+    const rail = $('slider').querySelector('.rail'); let on = false;
+    const at = e => { const r = rail.getBoundingClientRect(); previewTop = Math.max(0, Math.min(NL, (1 - (e.clientY - r.top) / r.height) * NL)); };
+    rail.addEventListener('pointerdown', e => { on = true; rail.setPointerCapture(e.pointerId); gsap.killTweensOf({}); at(e); });
+    rail.addEventListener('pointermove', e => { if (on) at(e); });
+    rail.addEventListener('pointerup', () => { on = false; });
+  })();
+
+  // ---- print: one layer per deck; milestones pause like a filament change
+  const cum = DECKS.map((d, i) => DECKS.slice(0, i + 1).reduce((a, x) => ({ t: a.t + x.topics, s: a.s + x.slides }), { t: 0, s: 0 }));
+  const MILESTONES = [];
+  [100, 200, 300].forEach(n => { const l = cum.findIndex(c => c.t >= n); if (l >= 0) MILESTONES.push({ l, k: 'M600 · FILAMENT CHANGE', n: fmt(n), lab: `topics by ${dateLong(DECKS[l].date)}`, s: `Layer ${l + 1} of ${NL}` }); });
+  MILESTONES.push({ l: Math.round(NL * 0.45), k: 'THE BRAND BATTLE', n: `${brands[0][1]} – ${brands[1][1]}`, lab: `${brands[0][0]} edged ${brands[1][0]} in mentions this year`, s: `${R.brands[2][0]} came third with ${R.brands[2][1]}` });
+  MILESTONES.push({ l: Math.round(NL * 0.66), k: 'MOST-MENTIONED PRINTER', n: String(R.printers[0][1]), lab: `mentions of the ${esc(R.printers[0][0])}`, s: `then ${esc(R.printers[1][0])} (${R.printers[1][1]}) and ${esc(R.printers[2][0])} (${R.printers[2][1]})` });
+  MILESTONES.push({ l: Math.round(NL * 0.83), k: 'YOUR HEARTS', n: fmt(T.hearts), lab: `hearts in ${T.heartWeeks} weeks. Every one read`, s: myHearts ? `${myHearts} of them came from this device. Thank you.` : 'Tap the heart on any slide. Since tonight, every slide has its own' });
+  MILESTONES.sort((a, b) => a.l - b.l);
+  let msDone = new Set(), curLayer = -1;
+  const SPEED_BASE = 0.85;                           // seconds of extrusion per layer, roughly
+  // ---- toolchanges, like the real machine: drive to the back, slide the head into its slot, move over, pull the next one out
+  const CHG_MS = 430;
+  let activeTool = null, chg = null, carried = null;
+  const carr = { x: CX, y: CY - 6 };
+  function startChange(from, to, target, t) {
+    const yIn = DOCK_Y(), yOut = yIn - 4.6, dx = i => CX + DOCK_DX[i];
+    const pts = [[carr.x, carr.y, from]];
+    if (from !== null) pts.push([dx(from), yOut, from], [dx(from), yIn, from], [dx(from), yIn, null]);
+    pts.push([dx(to), yIn, null], [dx(to), yIn, to], [dx(to), yOut, to], [target.x + 0.5, target.y + 0.5, to]);
+    const segs = [];
+    for (let i = 1; i < pts.length; i++) segs.push(Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) || 1.4);   // zero-length steps = the latch beat
+    chg = { pts, segs, total: segs.reduce((a, b) => a + b, 0), t0: t, to };
+  }
+  function chgState(t) {
+    let k = Math.min(1, (t - chg.t0) / CHG_MS) * chg.total;
+    for (let i = 0; i < chg.segs.length; i++) {
+      if (k <= chg.segs[i] || i === chg.segs.length - 1) {
+        const q = Math.min(1, k / chg.segs[i]), e = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2, a = chg.pts[i], b = chg.pts[i + 1];
+        return { x: a[0] + (b[0] - a[0]) * e, y: a[1] + (b[1] - a[1]) * e, carried: q < 0.5 ? a[2] : b[2] };
+      }
+      k -= chg.segs[i];
+    }
+  }
+  function startPrint() {
+    if (!sliced || printState === 'printing') return;
+    printState = 'printing'; printed = 0; curLayer = -1; msDone = new Set(); paused = false; holdUntil = 0;
+    activeTool = null; carried = null; chg = null; carr.x = CX; carr.y = CY - 6;
+    $('cDecks').textContent = $('cTopics').textContent = $('cSlides').textContent = '0';
+    CAMS.device = { yaw: -0.3, pitch: 0.2, zoom: 1.04, panY: 0 };
+    setView('device'); buzz(true); lastT = performance.now();
+  }
+  function onLayerStart(l) {
+    const d = DECKS[l];
+    $('dk').textContent = `Layer ${l + 1} · ${dateLong(d.date)}`;
+    $('dt').textContent = d.title; $('dm').textContent = `${d.week.replace('2026-', '')} · ${d.topics} topics · ${d.slides} slides`;
+    if (view === 'device') gsap.fromTo('#deck', { y: 8, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.35 });
+    $('lcdSub').textContent = `Layer ${l + 1}/${NL} · ${d.week.replace('2026-', '')} · ${dateShort(d.date)}`;
+  }
+  function onLayerDone(l) {
+    $('cDecks').textContent = fmt(l + 1); $('cTopics').textContent = fmt(cum[l].t); $('cSlides').textContent = fmt(cum[l].s);
+    const m = MILESTONES.find(x => x.l === l && !msDone.has(x));
+    if (m) {
+      msDone.add(m); paused = true; buzz(false);
+      $('mk').textContent = m.k; $('mn').textContent = m.n; $('ml').textContent = m.lab; $('ms').textContent = m.s;
+      $('lcdState').textContent = m.k.startsWith('M600') ? 'FILAMENT CHANGE' : 'PAUSED';
+      $('m600').style.display = 'block'; gsap.fromTo('#m600', { xPercent: -50, yPercent: -50, scale: 0.9, opacity: 0 }, { xPercent: -50, yPercent: -50, scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(1.6)' });
+      holdUntil = performance.now() + (reduce ? 1500 : 3600);
+    }
+  }
+  function finish() {
+    printState = 'done'; paused = false; chg = null; buzz(false); printed = vox.length; carried = null; activeTool = null; carr.x = CX; carr.y = CY - 6;
+    $('m600').style.display = 'none'; sliced = true;
+    $('done').style.display = 'none';   // so updateHud re-runs the stat count-up
+    if (view !== 'device' && view !== 'project') setView('device'); else { refreshSide(true); updateHud(); }
+    CAMS.device.zoom = cam.zoom; say('✓  Print complete');
+    if (Music.ctx) Music.fade(Music.muted ? 0 : 0.6, 2);
+  }
+  function skip() {
+    if (!booted) { startBoot(); return; }
+    if (printState === 'done') return;
+    if (!sliced) { sliced = true; previewTop = NL; }
+    finish(); if (view !== 'device') setView('device');
+  }
+
+  // ---- the printer's own sound: a real recording ("3D Printer", freesound_community via Pixabay, sent by Max),
+  // its first 11 s cut into a seamless loop (audio/printer-loop.wav). It follows the machine: normal speed while it
+  // extrudes, faster and a touch louder for toolchange travel, silent while paused, idle or finished.
+  let snd = null, sndLoading = false, sndWant = 0;
+  async function loadSnd() {
+    const ctx = Music.ctx; if (snd || sndLoading || !ctx) return; sndLoading = true;
+    try {
+      const buf = await ctx.decodeAudioData(await (await fetch('audio/printer-loop.wav')).arrayBuffer());
+      const src = ctx.createBufferSource(), gn = ctx.createGain(); src.buffer = buf; src.loop = true; gn.gain.value = 0;
+      src.connect(gn); gn.connect(Music.dest); src.start(); snd = { src, gn };
+      buzz(sndWant > 0);
+    } catch (e) { /* no sound file (file://) → silent, never an error */ }
+  }
+  function buzz(on, level = 0.42) {
+    sndWant = on ? level : 0;
+    if (!snd) { loadSnd(); return; }
+    snd.gn.gain.setTargetAtTime(on ? level : 0, Music.ctx.currentTime, on ? 0.12 : 0.35);
+  }
+  function sndRate(r) { if (snd) snd.src.playbackRate.setTargetAtTime(r, Music.ctx.currentTime, 0.08); }
+
+  // ---- drag to orbit in any view
+  let drag = null, idleSpin = 0;
+  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw: cam.yaw, pitch: cam.pitch }; cv.setPointerCapture(e.pointerId); idleSpin = performance.now() + 6000; });
+  cv.addEventListener('pointermove', e => { if (!drag) return; cam.yaw = drag.yaw + (e.clientX - drag.x) * 0.01; cam.pitch = Math.max(0.05, Math.min(1.3, drag.pitch + (e.clientY - drag.y) * 0.006)); });
+  cv.addEventListener('pointerup', () => { drag = null; });
+  cv.addEventListener('wheel', e => { e.preventDefault(); cam.zoom = Math.max(0.6, Math.min(2.4, cam.zoom * (e.deltaY > 0 ? 0.92 : 1.08))); }, { passive: false });
+
+  // ---- view cube (bottom-left), turns with the camera
+  const cc = $('cube'), cg = cc.getContext('2d');
+  function drawCube() {
+    const d = Math.min(devicePixelRatio || 1, 2), s = 96; if (cc.width !== s * d) { cc.width = cc.height = s * d; }
+    cg.setTransform(d, 0, 0, d, 0, 0); cg.clearRect(0, 0, s, s);
+    const Q = (x, y, z) => { const xr = x * ca - y * sa, yr = x * sa + y * ca; return [48 + xr * 44, 50 - (yr * sb + z * cb) * 44, yr * cb - z * sb]; };
+    const faces = [[[0, 0, 1], 'Top'], [[0, -1, 0], 'Front'], [[-1, 0, 0], 'Left'], [[1, 0, 0], 'Right'], [[0, 1, 0], 'Back']];
+    const polys = [];
+    faces.forEach(([n, lab]) => {
+      if (!faceVisible(...n)) return;
+      const [nx, ny, nz] = n, u = nz ? [1, 0, 0] : [Math.abs(ny), Math.abs(nx), 0], w = nz ? [0, 1, 0] : [0, 0, 1];
+      const c = [nx * .5, ny * .5, nz * .5 - 0.0], pts = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => Q(c[0] + (u[0] * a + w[0] * b) * .5, c[1] + (u[1] * a + w[1] * b) * .5, c[2] + (u[2] * a + w[2] * b) * .5));
+      polys.push([pts.reduce((m, p) => m + p[2], 0) / 4, pts, lab, shade(...n)]);
+    });
+    polys.sort((a, b) => b[0] - a[0]).forEach(([, p, lab, k]) => {
+      cg.beginPath(); p.forEach((q, i) => i ? cg.lineTo(q[0], q[1]) : cg.moveTo(q[0], q[1])); cg.closePath();
+      cg.fillStyle = `rgba(${Math.round(70 * k + 30)},${Math.round(70 * k + 30)},${Math.round(76 * k + 32)},.95)`; cg.fill(); cg.strokeStyle = 'rgba(255,255,255,.25)'; cg.stroke();
+      const cx = p.reduce((m, q) => m + q[0], 0) / 4, cy = p.reduce((m, q) => m + q[1], 0) / 4;
+      cg.fillStyle = 'rgba(255,255,255,.8)'; cg.font = '600 10px Inter, sans-serif'; cg.textAlign = 'center'; cg.fillText(lab, cx, cy + 3);
+    });
+    const o = Q(-0.5, -0.5, -0.5);
+    [[[1, 0, 0], '#e0483c'], [[0, 1, 0], '#4caf50'], [[0, 0, 1], '#3d7bf5']].forEach(([a, col]) => { const e = Q(-0.5 + a[0] * 1.25, -0.5 + a[1] * 1.25, -0.5 + a[2] * 1.25); cg.strokeStyle = col; cg.lineWidth = 2; cg.beginPath(); cg.moveTo(o[0], o[1]); cg.lineTo(e[0], e[1]); cg.stroke(); });
+  }
+
+  // ---- main loop
+  let sideTick = 0;
+  function frame(t) {
+    const dt = Math.min(0.05, (t - (lastT || t)) / 1000); lastT = t;
+    if (printState === 'printing') {
+      if (paused) {
+        if (t > holdUntil) { paused = false; $('lcdState').textContent = 'PRINTING'; gsap.to('#m600', { opacity: 0, duration: 0.3, onComplete: () => $('m600').style.display = 'none' }); buzz(true); }
+      } else if (chg) {
+        const c = chgState(t); carr.x = c.x; carr.y = c.y; carried = c.carried;
+        if (snd && snd.src.playbackRate.value < 1.2) { sndRate(1.32); buzz(true, 0.5); }   // fast travel: the steppers spin up
+        if (t - chg.t0 >= CHG_MS) { activeTool = carried = chg.to; chg = null; }
+      } else {
+        const i0 = Math.min(Math.floor(printed), vox.length - 1), v0 = vox[i0], l = v0.l;
+        if (l !== curLayer) { curLayer = l; onLayerStart(l); }
+        if (toolOf(v0) !== activeTool) startChange(activeTool, toolOf(v0), v0, t);
+        else {
+          const per = (layerEnd[l] - (l ? layerEnd[l - 1] : 0));
+          const rate = per / (l === 0 ? 2.2 : SPEED_BASE);
+          const before = Math.floor(printed);
+          let next = Math.min(vox.length, printed + rate * dt * (reduce ? 4 : 1));
+          for (let j = i0 + 1; j <= Math.floor(next) && j < vox.length; j++) if (toolOf(vox[j]) !== activeTool) { next = j; break; }   // stop for the next color
+          printed = next;
+          const cv0 = vox[Math.min(Math.floor(printed), vox.length - 1)]; carr.x = cv0.x + 0.5; carr.y = cv0.y + 0.5;
+          if (snd && snd.src.playbackRate.value > 1.1) { sndRate(0.96 + Math.min(0.12, rate * 0.002)); buzz(true); }
+          if (Math.floor(printed) >= layerEnd[l] && before < layerEnd[l]) onLayerDone(l);
+          if (printed >= vox.length) finish();
+        }
+      }
+      const pct = printed / vox.length * 100;
+      $('lcd').querySelector('.bar b').style.width = pct.toFixed(1) + '%';
+      if (view === 'device' && t > sideTick) {   // live device panel, a few times a second
+        sideTick = t + 250; refreshSide();
+        const d = DECKS[Math.max(0, curLayer)], set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+        set('dvPct', Math.round(pct) + '%'); set('dvLay', Math.max(1, curLayer + 1) + ' / ' + NL); set('dvWk', d.week.replace('2026-', ''));
+        set('dvSt', paused ? 'Paused' : chg ? 'Changing tool' : 'Printing'); const b = $('dvBar'); if (b) b.style.width = pct.toFixed(1) + '%';
+      }
+    }
+    // camera: follow the print gently in Device; sway elsewhere so "2026" reads the right way round (drag to look around)
+    if (!drag && t > idleSpin) {
+      const target = view === 'device' ? -0.3 + Math.sin(t / 6000) * 0.14 : -0.45 + Math.sin(t / (view === 'project' ? 3200 : 4800)) * (view === 'project' ? 0.6 : 0.4);
+      cam.yaw += (target - cam.yaw) * Math.min(1, dt * 1.2);
+    }
+    device = view === 'device';
+    setCam(); g.clearRect(0, 0, W, H);
+    const fil = (v, k = 1) => FIL[toolOf(v)].map(c => Math.min(255, c * k));
+    if (view === 'prepare') {
+      drawSlicerPlate(); drawModel(vox.length, v => fil(v, 0.92));
+    } else if (view === 'preview') {
+      drawSlicerPlate();
+      if (sliced && !slicing) {
+        const top = Math.floor(previewTop);
+        drawModel(top ? layerEnd[Math.min(NL, top) - 1] : 0, v => fil(v, 0.74 + (v.l % 2) * 0.2));
+        const fr = previewTop / NL, rail = $('slider');
+        rail.querySelector('.fill').style.height = (fr * 100) + '%'; rail.querySelector('.knob').style.top = ((1 - fr) * 100) + '%';
+        $('sTop').textContent = Math.max(1, Math.round(previewTop));
+      } else { g.globalAlpha = 0.35; drawModel(vox.length, v => fil(v, 0.8)); g.globalAlpha = 1; }
+    } else if (view === 'device') {
+      const n = printState === 'idle' ? 0 : Math.floor(printed), v = printState === 'printing' ? vox[Math.min(n, vox.length - 1)] : null;
+      drawPrinter(n, { x: carr.x, y: carr.y, carried: printState === 'printing' ? carried : null, v, hot: printState === 'printing' && !chg && !paused }, (vv, fresh) => fil(vv, fresh && printState === 'printing' ? 1.1 : 1));
+    } else {
+      drawSlicerPlate(); drawModel(vox.length, v => fil(v));
+    }
+    drawCube();
+    requestAnimationFrame(frame);
+  }
+
+  // ---- controls
+  const toast = $('toast'); let toastT = null;
+  function say(s) { toast.textContent = s; toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 1600); }
+  $('mute').onclick = () => { const m = Music.toggle(); $('mute').classList.toggle('muted', m); };
+  $('track').onclick = () => { Music.setTrack(Music.track + 1); Music.start(printState === 'done' ? 0.6 : 0.75); say('♫  ' + Music.tracks[Music.track].name); };
+  $('skip').onclick = skip;
+  $('sliceBtn').onclick = slice;
+  $('printBtn').onclick = startPrint;
+  document.addEventListener('keydown', e => {
+    if (!booted) { if (!e.metaKey && !e.ctrlKey) { e.preventDefault(); startBoot(); } return; }
+    if (e.target.closest && e.target.closest('button, a') && (e.key === 'Enter' || e.key === ' ')) return;
+    const k = e.key;
+    if (k === 'm' || k === 'M') $('mute').click();
+    else if (k === 't' || k === 'T') $('track').click();
+    else if (k === 'Escape') skip();
+    else if (k >= '1' && k <= '4') setView(['prepare', 'preview', 'device', 'project'][+k - 1]);
+    else if (k === 'Enter' || k === ' ') { e.preventDefault(); if (!sliced) slice(); else if (printState !== 'printing') startPrint(); }
+  });
+  addEventListener('resize', size);
+  size(); requestAnimationFrame(frame);
+  if (location.hash === '#end') { booted = true; boot.remove(); $('app').style.opacity = 1; $('app').setAttribute('aria-hidden', 'false'); size(); sliced = true; finish(); setView('device'); }
+})();
+</script>
+</body>
+</html>

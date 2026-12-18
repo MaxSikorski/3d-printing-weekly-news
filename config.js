@@ -21,6 +21,7 @@ window.SITE_CONFIG = {
         { rel: "apple-touch-icon", sizes: "180x180", href: "apple-touch-icon.png" }
     ],
     navLinks: [
+        { label: "2026 Recap", href: "recap-2026.html" },
         { label: "Recommendations", href: "recommendations.html" },
         { label: "Secret Santa", href: "secret-santa.html" }
     ],

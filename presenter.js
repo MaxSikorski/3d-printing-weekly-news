@@ -368,8 +368,11 @@
                     Object.keys(mine).forEach(t => { liked[t] = true; });
                     writeLiked(weekId, liked);
                     writeEvts(weekId, mine);
+                    // Only keys that have an anchor get a count: that's how the deck tells a
+                    // per-slide week from a per-topic one (initLikes).
+                    const anchored = new Set(Object.values(idToTopic));
                     const counts = {};
-                    topicIds.forEach(id => { counts[id] = byTopic[id] ? byTopic[id].size : 0; });
+                    topicIds.forEach(id => { if (anchored.has(id)) counts[id] = byTopic[id] ? byTopic[id].size : 0; });
                     return counts;
                 })();
             },
@@ -1049,19 +1052,22 @@
 
                 // Share (engine-level, 2026-08-13 — community request, GitHub issue #6):
                 // every topic's FIRST slide carries a quiet share affordance; S opens the sheet.
-                // Likes (2026-09-10, issue #6 second half): heart sits beside Share, only when a
-                // likes adapter is active — otherwise this block renders exactly as before.
+                // Likes (2026-09-10, issue #6 second half): heart only when a likes adapter is
+                // active — otherwise this block renders exactly as before.
+                // Per-slide hearts (Max, 2026-12-17, members asked): EVERY slide gets a heart keyed
+                // "<topic>:s<n>". initLikes() keeps it only if that slide has its own anchor; weeks
+                // anchored per topic (before W51) keep one topic heart on the first slide.
+                if (likesStore) {
+                    slideHTML += `
+                        <button type="button" class="slide-like-btn" data-topic-id="${topic.id}" data-like-key="${topic.id}:s${slideIndex}" data-slide-index="${slideIndex}" aria-label="Like this slide" title="Like this slide">
+                            <svg class="like-heart" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                            <span class="like-count"></span>
+                        </button>
+                    `;
+                }
                 if (slideIndex === 0) {
-                    if (likesStore) {
-                        slideHTML += `
-                            <button type="button" class="slide-like-btn" data-topic-id="${topic.id}" aria-label="Like this topic" title="Like this topic">
-                                <svg class="like-heart" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                                </svg>
-                                <span class="like-count"></span>
-                            </button>
-                        `;
-                    }
                     slideHTML += `
                         <button type="button" class="slide-share-btn" data-topic-id="${topic.id}" aria-label="Share this topic" title="Share this topic (S)">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1643,15 +1649,29 @@
     function initLikes(data) {
         if (!likesStore) return;
         likesWeekId = data.week;
-        const topicIds = (data.topics || []).map(t => t.id);
-        likesStore.load(likesWeekId, topicIds).then(counts => {
+        // Keys = every topic id (weeks anchored per topic) + every "<topic>:s<n>" (per slide).
+        const keys = [];
+        (data.topics || []).forEach(t => {
+            keys.push(t.id);
+            (t.slides || []).forEach((s, i) => keys.push(t.id + ':s' + i));
+        });
+        likesStore.load(likesWeekId, keys).then(counts => {
             Object.assign(likeCounts, counts);
             // The nostr adapter rewrites the liked map from relay truth during load —
             // re-read it so a like made on another day (or lost localStorage) reconciles.
             const likedNow = readLiked(likesWeekId);
             document.querySelectorAll('.slide-like-btn').forEach(btn => {
-                const id = btn.dataset.topicId;
-                renderLikeBtn(btn, likeCounts[id] || 0, !!likedNow[id]);
+                // A slide with its own anchor keeps its own heart. Otherwise the topic's first
+                // slide falls back to the topic heart (older weeks) and the others drop theirs.
+                let key = btn.dataset.likeKey;
+                if (!(key in counts)) {
+                    key = (btn.dataset.slideIndex === '0' && btn.dataset.topicId in counts) ? btn.dataset.topicId : null;
+                    if (!key) { btn.remove(); return; }
+                    btn.dataset.likeKey = key;
+                    btn.setAttribute('aria-label', 'Like this topic');
+                    btn.setAttribute('title', 'Like this topic');
+                }
+                renderLikeBtn(btn, likeCounts[key] || 0, !!likedNow[key]);
             });
             document.body.classList.add('likes-live');   // hearts appear only once hydrated
         }).catch(() => { /* adapter unreachable → hearts stay dormant, no errors */ });
@@ -1677,7 +1697,7 @@
     document.addEventListener('click', (e) => {
         const btn = e.target.closest('.slide-like-btn');
         if (!btn || !likesStore || !likesWeekId) return;
-        const id = btn.dataset.topicId;
+        const id = btn.dataset.likeKey || btn.dataset.topicId;
         const liked = readLiked(likesWeekId);
         const current = likeCounts[id] || 0;
         if (liked[id]) {

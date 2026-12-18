@@ -4,6 +4,11 @@
 window.INLINE_DATA = {
     "weeks": [
         {
+            "id": "2026-W51",
+            "date": "2026-12-17",
+            "title": "12 Heads on a U1, the Pentagon Ban & Our 2026 Year in Review"
+        },
+        {
             "id": "2026-W50",
             "date": "2026-12-10",
             "title": "SnowPod Metal Printing, the Big INDX Ships & TPU Armor"
@@ -147,6 +152,493 @@ window.INLINE_DATA = {
 };
 
 window.INLINE_WEEKS = {
+    "2026-W51": {
+        "week": "2026-W51",
+        "date": "2026-12-17",
+        "title": "12 Heads on a U1, the Pentagon Ban & Our 2026 Year in Review",
+        "subtitle": "This week in 3D printing news",
+        "timerMinutes": 20,
+        "topics": [
+            {
+                "id": "u1-twelve-heads",
+                "title": "Snapmaker U1: Now With 12 Heads",
+                "description": "A community mod stacks two extra docks on a U1 for 12 toolheads, and Snapmaker passes 200,000 U1s shipped",
+                "type": "video",
+                "slides": [
+                    {
+                        "heading": "Snapmaker U1: Now With 12 Heads",
+                        "body": "Dcan (Sidecar MMU), December 13. A tower adds two docks of four heads: 4 + 8 = 12.",
+                        "videoUrl": "https://youtu.be/jiQeLZFMHm4"
+                    },
+                    {
+                        "heading": "How the U1 X12 Works",
+                        "bullets": [
+                            "An aluminum tower, 600 mm tall, with two docks that slide in and out",
+                            "Its own power supply. Talks to the U1 over USB",
+                            "A head swap takes about 1.5 seconds. Last week's seven-head mod takes about 7",
+                            "Firmware, parts list and CAD promised on GitHub by December 23",
+                            "A community mod, not a Snapmaker product. A different builder from last week's"
+                        ],
+                        "link": "https://all3dp.com/6/snapmaker-u1-x12-adds-two-extra-rows-of-toolheads/",
+                        "linkLabel": "U1 X12 (All3DP)",
+                        "links": [
+                            {
+                                "label": "Full Cycle Test Video",
+                                "url": "https://www.youtube.com/watch?v=g2pQ_38RUh8"
+                            },
+                            {
+                                "label": "Ctrl+P's Recap (German)",
+                                "url": "https://youtu.be/P-iKAAERuLA"
+                            },
+                            {
+                                "label": "Last Week: Seven Heads",
+                                "url": "https://maxsikorski.github.io/3d-printing-weekly-news/week.html?week=2026-W50&topic=u1-seven-heads"
+                            }
+                        ]
+                    },
+                    {
+                        "heading": "200,000 U1s Shipped",
+                        "bullets": [
+                            "Snapmaker's best-selling product ever (3DPI, December 16)",
+                            "3DPI calls it a first for a toolchanger printer",
+                            "Holiday price: $699 through December 31",
+                            "Its 2025 Kickstarter raised $20.6M from 20,680 backers"
+                        ],
+                        "link": "https://3dprintingindustry.com/news/snapmaker-u1-passes-200000-units-shipped-a-first-for-a-toolchanger-3d-printer-290274/",
+                        "linkLabel": "U1 Passes 200,000 Shipped (3DPI)"
+                    }
+                ]
+            },
+            {
+                "id": "pentagon-ban",
+                "title": "The Pentagon Stops Buying Chinese Printers",
+                "description": "From December 18 the Defense Department can't buy printers from Chinese companies, and Los Alamos turned out to use a Bambu",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "The Pentagon Stops Buying Chinese Printers",
+                        "body": "Starting tomorrow, December 18, the Defense Department can't buy 3D printers from Chinese companies.",
+                        "bullets": [
+                            "Section 849 of last year's defense bill (the NDAA)",
+                            "That covers most popular consumer brands, Bambu included",
+                            "Print for a school, makerspace or contractor with defense money? Check before you buy"
+                        ],
+                        "link": "https://www.tomshardware.com/3d-printing/us-nuclear-weapons-lab-is-using-china-made-bambu-lab-3d-printers-ahead-of-pentagon-ban-raises-questions-about-3d-printer-maker-bambu-lab-at-los-alamos-ahead-of-pentagon-ban-dod-also-sought-75-chinese-3d-printers-in-september",
+                        "linkLabel": "Tom's Hardware's Report"
+                    },
+                    {
+                        "heading": "Los Alamos Used a Bambu",
+                        "bullets": [
+                            "A Los Alamos report shows a Bambu printer used on an impact project. The lab says unclassified work only",
+                            "Los Alamos is an Energy Department lab, so the ban doesn't cover it",
+                            "In September, two Pentagon requests asked for at least 75 Bambu printers"
+                        ],
+                        "link": "https://political.org/2026/12/14/chinese-made-3d-printer-used-at-los-alamos-nuclear-weapons-lab-days-before-pentagon-purchase-ban-takes-effect/",
+                        "linkLabel": "Bambu at Los Alamos (Political.org)"
+                    }
+                ]
+            },
+            {
+                "id": "two-warnings",
+                "title": "Two Warnings: Toy Sellers and Lychee",
+                "description": "A UK raid seized thousands of printed toys, and Lychee Slicer's Windows installer carried malware for three days",
+                "type": "discussion",
+                "slides": [
+                    {
+                        "heading": "Two Warnings: Toy Sellers and Lychee",
+                        "body": "Cornwall, UK: officers raided a print farm and seized thousands of unsafe 3D-printed toys.",
+                        "bullets": [
+                            "About 30 printers were seized along with the toys",
+                            "Selling printed toys at craft fairs? Toy safety rules apply to you too",
+                            "US: a 2022 CPSC staff study found 37% of 398 printed children's products failed mechanical tests",
+                            "Making 7,500 or fewer a year? The CPSC Small Batch program eases some testing"
+                        ],
+                        "link": "https://all3dp.com/4/thousands-of-unsafe-3d-printed-toys-seized-what-sellers-need-to-know/",
+                        "linkLabel": "What Sellers Need to Know (All3DP)"
+                    },
+                    {
+                        "heading": "Lychee Slicer's Installer Was Hacked",
+                        "bullets": [
+                            "The Windows installer on Lychee's own site carried a remote-access tool, November 30 to December 3",
+                            "Just over 1,000 people may have downloaded it. Mac, Linux and older versions are fine",
+                            "Check the install folder for gadget.7z or a Programs\\python folder",
+                            "Found it? Reset Windows fully and change your passwords. Uninstalling isn't enough"
+                        ],
+                        "link": "https://lychee.co/whats-new/lychee-slicer-8-0-5-security-notice",
+                        "linkLabel": "Lychee's Security Notice",
+                        "links": [
+                            {
+                                "label": "Hackaday's Security Roundup",
+                                "url": "https://hackaday.com/2026/12/11/this-week-in-security-shaky-curves-nemesiis-hashicorp-keys-malicious-slicers/"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "maker-videos",
+                "title": "Makers: Hair, Pipe Mounts, Flipping Pixels",
+                "description": "Fur and bristles printed on a regular printer, zip-tie mounts that tape onto any pipe, and an open-source mechanical display that flips 441 pixels",
+                "type": "video",
+                "slides": [
+                    {
+                        "heading": "Makers: Hair, Pipe Mounts, Flipping Pixels",
+                        "body": "Jiaji Li, December 13. Fur, curls and bristles on a regular printer. The research is from 2024; the video is new.",
+                        "videoUrl": "https://youtu.be/DP27StFPv04"
+                    },
+                    {
+                        "heading": "How X-Hair Works",
+                        "bullets": [
+                            "Two-step suspend printing: pull the filament through mid-air, then stretch it",
+                            "Fur, curly hair, stiff bristles and tiny barbs on a stock Prusa-style printer",
+                            "A design tool lets you paint hair onto a model and preview it",
+                            "Zhejiang University with MIT, shown at UIST 2024. No download files yet"
+                        ],
+                        "link": "https://design.zju.edu.cn/guanyunlab/projects/X-Hair",
+                        "linkLabel": "The X-Hair Project",
+                        "links": [
+                            {
+                                "label": "The Paper (Free, MIT)",
+                                "url": "https://dspace.mit.edu/entities/publication/c9158f8b-678b-4ed0-adbf-a143e0d94e51"
+                            }
+                        ]
+                    },
+                    {
+                        "heading": "Zip-Tie Mounts for Any Pipe",
+                        "body": "Maker Pipe, December 12. Printed blocks taped to a pipe that hold zip ties and straps.",
+                        "videoUrl": "https://youtu.be/uNUrlsbaLQQ"
+                    },
+                    {
+                        "heading": "Pipe Mounts: The Details",
+                        "bullets": [
+                            "Sized for 1/2, 3/4 and 1 inch EMT conduit. The idea works on any pipe or tube",
+                            "3M Extreme double-sided tape sits in a channel in the block",
+                            "Zip-tie version: four channels and two holes. Velcro-strap versions too",
+                            "Put the block opposite the load, so pulling presses the tape on",
+                            "Free files in the video's description"
+                        ],
+                        "link": "https://drive.google.com/drive/folders/1ypMkZjd-m_Uah5ThVlyhPkfR6_Tfm-Ih",
+                        "linkLabel": "Free Files (Google Drive)"
+                    },
+                    {
+                        "heading": "FlipTrack: A Display of Flipping Pixels",
+                        "body": "GRIFFOTRON, today. A mechanical display with about 450 pixels. Starts at the finished build (34:47).",
+                        "videoUrl": "https://youtu.be/t78lDbjub_c?t=2087"
+                    },
+                    {
+                        "heading": "How FlipTrack Works",
+                        "bullets": [
+                            "Nine solenoids, one stepper motor and an ESP32-S3 flip every pixel",
+                            "A carriage sweeps across while precise timing picks which pixels flip",
+                            "441 pixels by the maker's own count (the title rounds to 450)",
+                            "Based on a concept from BERG, a design studio that has since closed",
+                            "Open source: CAD, code and PCB files go up Friday, December 18"
+                        ],
+                        "link": "https://youtu.be/t78lDbjub_c",
+                        "linkLabel": "The Full 38-Minute Build",
+                        "links": [
+                            {
+                                "label": "GRIFFOTRON on GitHub (Files December 18)",
+                                "url": "https://github.com/griffotron"
+                            },
+                            {
+                                "label": "OpenFlaps (Builder Spotlight, W49)",
+                                "url": "https://maxsikorski.github.io/3d-printing-weekly-news/week.html?week=2026-W49&topic=builder-spotlight"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "most-liked",
+                "title": "Your Favorite Last Week: A Tie",
+                "description": "Two topics got one heart each last week",
+                "type": "text",
+                "slides": [
+                    {
+                        "heading": "Your Favorite Last Week: A Tie",
+                        "body": "Two hearts last week, one each for two topics.",
+                        "bullets": [
+                            "A Snapmaker U1 with seven toolheads (tonight: twelve)",
+                            "Builder Spotlight: Faradaic",
+                            "Tap the heart on any topic. It tells me what to cover more of"
+                        ],
+                        "link": "https://maxsikorski.github.io/3d-printing-weekly-news/week.html?week=2026-W50",
+                        "linkLabel": "Last Week's Deck"
+                    }
+                ]
+            },
+            {
+                "id": "robotics-corner",
+                "title": "Robotics Corner: Microduck and Roborigo",
+                "description": "The first $399 Microducks ship before Christmas, and an open-source humanoid you can print",
+                "type": "text",
+                "slides": [
+                    {
+                        "heading": "Robotics Corner: Microduck and Roborigo",
+                        "body": "Pollen Robotics shipped the first Microducks last weekend, before Christmas as promised.",
+                        "bullets": [
+                            "A $399 open-source walking robot duck",
+                            "Now building 1,000 a week. Aiming for 5,000 in December and 50,000 by June",
+                            "Expect bugs and very few apps at first, says Hugging Face's CEO"
+                        ],
+                        "link": "https://x.com/ClementDelangue/status/2131765690029723777",
+                        "linkLabel": "Shipping Announcement (X)",
+                        "links": [
+                            {
+                                "label": "Microduck",
+                                "url": "https://pollen-robotics.com/microduck/"
+                            }
+                        ]
+                    },
+                    {
+                        "heading": "Roborigo: A Humanoid You Can Print",
+                        "bullets": [
+                            "21 joints: 12 in the legs, 1 in the torso, 8 in the arms",
+                            "Printed frame. Weighs about 9.9 kg",
+                            "Walks on reinforcement-learning policies",
+                            "Robot model, CAD and parts list are public (Apache-2.0). Deploy code is private",
+                            "Shown at the DDC 2026 live demo"
+                        ],
+                        "link": "https://github.com/ZerothRobot/roborigo",
+                        "linkLabel": "Roborigo on GitHub"
+                    }
+                ]
+            },
+            {
+                "id": "ai-corner",
+                "title": "AI Corner: A 9B Model That Designs in 3D",
+                "description": "Sandflow's Dust 9B writes editable 3D-model code you can run yourself, and PrusaSlicer 3.0's beta lets AI drive the slicer",
+                "type": "video",
+                "slides": [
+                    {
+                        "heading": "AI Corner: A 9B Model That Designs in 3D",
+                        "body": "Codedigipt, December 16. Sandflow's Dust 9B turns a picture or a prompt into editable 3D-model code.",
+                        "videoUrl": "https://youtu.be/aW0_UO_hD0E"
+                    },
+                    {
+                        "heading": "Dust 9B: Run It Yourself",
+                        "bullets": [
+                            "2B, 4B and 9B sizes, built on Qwen3.5",
+                            "Named parts with real dimensions: change a number, get a new version",
+                            "Rivals frontier models. Beats Opus 5.5 on Sandflow's own test; Opus wins two outside tests",
+                            "The 9B needs a 40 GB GPU. Non-commercial licence (CC BY-NC 4.0)",
+                            "Try it free in the browser demo"
+                        ],
+                        "link": "https://huggingface.co/Sandflow/dust-research-v1-9b",
+                        "linkLabel": "Dust 9B on Hugging Face",
+                        "links": [
+                            {
+                                "label": "Browser Demo",
+                                "url": "https://huggingface.co/spaces/Sandflow/sand3d-explorer"
+                            },
+                            {
+                                "label": "All Dust Models",
+                                "url": "https://huggingface.co/collections/Sandflow/dust"
+                            },
+                            {
+                                "label": "Sandflow's Benchmarks",
+                                "url": "https://github.com/Sandflow-ai/sandflow-evals"
+                            }
+                        ]
+                    },
+                    {
+                        "heading": "PrusaSlicer 3.0 Beta: AI Can Drive It",
+                        "bullets": [
+                            "Built-in MCP server, off by default, only reachable from your own computer",
+                            "An AI agent can load projects, change settings, paint models, slice and check the preview",
+                            "It can't start a print",
+                            "Also new: shows whether your printer's loaded filament and nozzle match",
+                            "Runs side by side with PrusaSlicer 2.x"
+                        ],
+                        "link": "https://github.com/prusa3d/PrusaSlicer/releases/tag/version_3.0.0-beta1",
+                        "linkLabel": "PrusaSlicer 3.0.0-beta1"
+                    }
+                ]
+            },
+            {
+                "id": "builder-spotlight",
+                "title": "Builder Spotlight: Constructa",
+                "description": "TinkerCAD, but for robots: design, wire, code and simulate a robot in your browser",
+                "type": "tool",
+                "slides": [
+                    {
+                        "heading": "Builder Spotlight: Constructa",
+                        "body": "AtumX Innovations, Chennai. TinkerCAD, but for robots: design, wire, code and simulate one in your browser.",
+                        "bullets": [
+                            "Nothing to install and no hardware needed",
+                            "Free to try on a laptop or desktop. Not open source",
+                            "Updated December 8 with a 3D wiring bench and a first-robot lesson"
+                        ],
+                        "link": "https://constructa-page.atumx.in/",
+                        "linkLabel": "Constructa"
+                    },
+                    {
+                        "heading": "What You Can Build",
+                        "bullets": [
+                            "Parts: Arduino Uno, ESP32, servos, motor drivers, steppers, sensors, OLED screens",
+                            "Wire it on a 3D bench, then code it in blocks or Arduino C++",
+                            "Test it on a line track, a maze or a sumo ring",
+                            "Ready-made robots: a 12-servo dog, an 18-servo humanoid, a Mars rover"
+                        ],
+                        "link": "https://constructa.atumx.in/",
+                        "linkLabel": "Open the App"
+                    }
+                ]
+            },
+            {
+                "id": "more-links",
+                "title": "More From This Week",
+                "description": "Links from my notes and Grok Bot's research that didn't get a slide of their own",
+                "type": "text",
+                "slides": [
+                    {
+                        "heading": "More From This Week",
+                        "body": "More links from my notes and Grok Bot's daily research. Browse them in the archive after the meetup.",
+                        "link": "https://www.kickstarter.com/projects/infimech-mx-series/infimech-mx-3d-printer-8x-more-efficiency-8x-less-waste/",
+                        "linkLabel": "InfiMech MX Kickstarter Closes",
+                        "links": [
+                            {
+                                "label": "Mini Pupper 4 on Kickstarter",
+                                "url": "https://www.kickstarter.com/projects/mdrobotkits/mini-pupper-4-from-learning-to-earning-with-3dof-motors"
+                            },
+                            {
+                                "label": "Printables Launches Apps",
+                                "url": "https://www.printables.com/app"
+                            },
+                            {
+                                "label": "Prusament Ultraglow Orange (250 Spools)",
+                                "url": "https://blog.prusa3d.com/prusament-pla-ultraglow-orange-le-2026-a-glowing-birthday-edition-to-celebrate-our-8th-anniversary/"
+                            },
+                            {
+                                "label": "OrcaSlicer 2.5.4",
+                                "url": "https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.4"
+                            },
+                            {
+                                "label": "A New Bambu in the FCC Files",
+                                "url": "https://fccid.io/2A6J8-PF004U1"
+                            },
+                            {
+                                "label": "150 Hours With the Bambu H3C",
+                                "url": "https://www.notebookcheck.net/150-hours-with-the-Bambu-Lab-H3C-Is-it-worth-upgrading-to-the-nine-toolhead-flagship.1475721.0.html"
+                            },
+                            {
+                                "label": "UniFormation S10 Review (Tom's)",
+                                "url": "https://www.tomshardware.com/3d-printing/uniformation-s10-resin-3d-printer-review-less-mess-with-automated-washing-and-drying"
+                            },
+                            {
+                                "label": "A Printed Rocket Engine That Doesn't Melt",
+                                "url": "https://hackaday.com/2026/12/16/making-a-3d-printed-rocket-engine-that-does-not-melt/"
+                            },
+                            {
+                                "label": "Carton Clock",
+                                "url": "https://www.niklasroy.com/carton-clock/"
+                            },
+                            {
+                                "label": "Cat Cottage (OpenSCAD)",
+                                "url": "https://github.com/nijaba/cat-house"
+                            },
+                            {
+                                "label": "Printed Lenticular 3D Lens Sheet",
+                                "url": "https://github.com/nosy-b/3d-printed-lenticular"
+                            },
+                            {
+                                "label": "Silica-Coated PLA Dries the Air",
+                                "url": "https://3dprintingindustry.com/news/3d-printed-silica-gel-moisture-absorber-regenerates-at-45c-290321/"
+                            },
+                            {
+                                "label": "MFA 3D Splitter: Multicolor, No Purge",
+                                "url": "https://github.com/MohammadFakhreddin/MFA-3D-Splitter"
+                            },
+                            {
+                                "label": "ZeroSeam: Hide the Z Seam",
+                                "url": "https://github.com/woaishanzha-debug/ZeroSeam-PostProcess"
+                            },
+                            {
+                                "label": "Apple FLiTo: Image to 3D in Seconds",
+                                "url": "https://github.com/apple-aiml-research/ml-flito"
+                            },
+                            {
+                                "label": "Seed3D 3.0 (ByteDance)",
+                                "url": "https://seed.bytedance.com/en/seed3d_3_0"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "year-in-review",
+                "title": "Our 2026 Year in Review",
+                "description": "The last meetup of 2026: every deck, topic, printer and heart, counted. Press play",
+                "type": "text",
+                "slides": [
+                    {
+                        "heading": "Our 2026 Year in Review",
+                        "body": "The last meetup of 2026. Every number counted from the decks we showed. Press play.",
+                        "bullets": [
+                            "29 decks, 326 topics, 680 slides",
+                            "47 different printers on our slides",
+                            "58 hearts. You told me what to cover more of",
+                            "Secret Santa show and tell moves to Thursday, January 7"
+                        ],
+                        "link": "recap-2026.html",
+                        "linkLabel": "Play the 2026 Recap",
+                        "links": [
+                            {
+                                "label": "Slice and Print the Year",
+                                "url": "recap-2026-print.html"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "quick-tip",
+                "title": "Quick Tip: Watertight Prints",
+                "description": "Factorian Designs' recipe for prints that hold water, even in PLA",
+                "type": "video",
+                "slides": [
+                    {
+                        "heading": "Quick Tip: Watertight Prints",
+                        "body": "Factorian Designs, December 15 (sponsored by Snapmaker). Four days of water, no leaks, even in PLA.",
+                        "videoUrl": "https://youtu.be/1s9jBKNjP8Y"
+                    },
+                    {
+                        "heading": "The Watertight Recipe",
+                        "bullets": [
+                            "Dry the filament. Calibrate flow, then go slightly over. Print 5 to 15 °C hotter",
+                            "At least 4 to 5 top and bottom layers, or 1 mm. Never 100% infill",
+                            "Set every top, bottom and solid infill pattern to concentric",
+                            "3 or more walls, lines up to 1.5× the nozzle (0.6 mm on a 0.4)",
+                            "About 100 mm/s, staggered seams, 35° chamfers on the top and bottom"
+                        ],
+                        "link": "https://factoriandesigns.com/watertight-3d-prints-settings-recap",
+                        "linkLabel": "Free Settings PDF"
+                    }
+                ]
+            },
+            {
+                "id": "community-news",
+                "title": "Community News & Topics",
+                "description": "Share what you're interested in talking about, and get the daily brief",
+                "type": "text",
+                "slides": [
+                    {
+                        "heading": "Next Week's Meetup",
+                        "body": "Find something you're interested in talking about? Share it here and we'll cover it in next week's meetup!",
+                        "link": "https://github.com/MaxSikorski/3d-printing-weekly-news/issues",
+                        "linkLabel": "Submit a Topic"
+                    },
+                    {
+                        "heading": "Get ARC Today",
+                        "body": "New: ARC Today, from the Additive and Robotics Club. 3D printing, robotics and AI news every day: all the links we find between meetups on YouTube, X, Reddit and GitHub, in one place. Free. Scan to subscribe.",
+                        "link": "https://arctoday.substack.com/subscribe",
+                        "linkLabel": "arctoday.substack.com"
+                    }
+                ]
+            }
+        ]
+    },
     "2026-W50": {
         "week": "2026-W50",
         "date": "2026-12-10",

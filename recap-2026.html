@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026 Year in Review — 3D Printing Weekly</title>
+<meta name="description" content="3D Printing Weekly's 2026 in numbers: every deck, topic, printer and heart, counted.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Standalone page: dark only, monochrome, the site's Inter + card tokens. No engine file is touched. */
+:root { --bg:#000; --fg:#fff; --muted:rgba(255,255,255,.55); --faint:rgba(255,255,255,.12); --card:rgba(28,28,30,.72); --border:rgba(255,255,255,.12); }
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { height:100%; background:var(--bg); color:var(--fg); font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; overflow:hidden; }
+a { color:inherit; }
+#stage { position:fixed; inset:0; overflow:hidden; user-select:none; -webkit-user-select:none; touch-action:manipulation; }
+canvas#bg { position:absolute; inset:0; width:100%; height:100%; opacity:.55; }
+
+/* progress bars */
+#bars { position:absolute; top:max(14px, env(safe-area-inset-top)); left:16px; right:16px; display:flex; gap:5px; z-index:5; }
+#bars i { flex:1; height:3px; border-radius:3px; background:var(--faint); overflow:hidden; }
+#bars i b { display:block; height:100%; width:100%; background:var(--fg); transform-origin:left; transform:scaleX(0); }
+#brand { position:absolute; top:calc(max(14px, env(safe-area-inset-top)) + 14px); left:18px; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); z-index:5; }
+#brand a { text-decoration:none; }
+
+/* scenes */
+.scene { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:84px 7vw 96px; visibility:hidden; }
+.scene.on { visibility:visible; }
+.kicker { font-size:clamp(.8rem,1.6vw,1rem); letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-bottom:18px; }
+.big { font-weight:900; font-size:clamp(5rem,22vw,17rem); line-height:.88; letter-spacing:-.05em; font-variant-numeric:tabular-nums; }
+.mid { font-weight:800; font-size:clamp(2.2rem,7vw,5.2rem); line-height:1; letter-spacing:-.035em; }
+.lede { font-size:clamp(1.05rem,2.4vw,1.6rem); font-weight:500; line-height:1.35; max-width:30ch; margin-top:22px; color:rgba(255,255,255,.88); }
+.small { font-size:clamp(.85rem,1.6vw,1rem); color:var(--muted); margin-top:16px; max-width:52ch; line-height:1.5; }
+.word { display:inline-block; }
+.btn { display:inline-flex; align-items:center; gap:10px; margin-top:34px; padding:16px 30px; border-radius:999px; background:var(--fg); color:var(--bg); font:600 1.05rem 'Inter',sans-serif; border:0; cursor:pointer; text-decoration:none; }
+.btn.sec { background:transparent; color:var(--fg); border:1px solid var(--fg); }
+.btn:focus-visible, button:focus-visible, a:focus-visible { outline:2px solid var(--fg); outline-offset:3px; }
+
+/* stat rows */
+.trio { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,3vw,40px); width:min(1100px,100%); }
+.trio .n { font-weight:900; font-size:clamp(2.6rem,8vw,6.5rem); letter-spacing:-.045em; line-height:1; font-variant-numeric:tabular-nums; }
+.trio .l { font-size:clamp(.85rem,1.6vw,1.1rem); color:var(--muted); margin-top:8px; }
+.bars { width:min(760px,100%); margin-top:30px; display:grid; gap:10px; text-align:left; }
+.bar { display:grid; grid-template-columns:9.5em 1fr 3.2em; align-items:center; gap:12px; font-size:clamp(.85rem,1.6vw,1.05rem); }
+.bar .track { height:14px; border-radius:8px; background:var(--faint); overflow:hidden; }
+.bar .fill { height:100%; width:0; background:var(--fg); border-radius:8px; }
+.bar .v { text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+.bar.lead .fill { background:var(--fg); } .bar:not(.lead) .fill { background:rgba(255,255,255,.55); }
+
+/* printer wall */
+.wall { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 10px; max-width:1100px; margin-top:26px; }
+.chip { position:relative; padding:7px 13px; border-radius:999px; border:1px solid var(--border); background:var(--card); font-weight:600; white-space:nowrap; cursor:default; transition:background .2s,color .2s; }
+.chip:hover, .chip:focus-visible { background:var(--fg); color:var(--bg); }
+.chip .tip { position:absolute; left:50%; bottom:calc(100% + 6px); transform:translateX(-50%); background:var(--fg); color:var(--bg); font-size:.75rem; padding:4px 8px; border-radius:6px; opacity:0; pointer-events:none; transition:opacity .15s; }
+.chip:hover .tip, .chip:focus-visible .tip { opacity:1; }
+
+/* tiles */
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; width:min(1000px,100%); margin-top:26px; }
+.tile { padding:22px 18px; border-radius:20px; background:var(--card); border:1px solid var(--border); }
+.tile .n { font-size:clamp(2.6rem,6vw,4.4rem); font-weight:900; letter-spacing:-.04em; line-height:1; }
+.tile .l { color:var(--muted); margin-top:8px; font-size:.95rem; }
+.loves { list-style:none; width:min(760px,100%); margin-top:24px; display:grid; gap:10px; text-align:left; }
+.loves li { display:flex; gap:14px; align-items:center; padding:12px 16px; border-radius:14px; background:var(--card); border:1px solid var(--border); }
+.loves .h { font-weight:800; font-variant-numeric:tabular-nums; min-width:2.6em; }
+.loves .w { color:var(--muted); font-size:.85rem; margin-left:auto; white-space:nowrap; }
+
+/* finale / explore */
+#explore { overflow-y:auto; justify-content:flex-start; padding-top:96px; }
+.timeline { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; width:min(1200px,100%); margin-top:28px; text-align:left; }
+.deck { display:block; padding:16px 16px 14px; border-radius:16px; background:var(--card); border:1px solid var(--border); text-decoration:none; transition:transform .2s, background .2s; }
+.deck:hover, .deck:focus-visible { transform:translateY(-3px); background:rgba(44,44,46,.9); }
+.deck .d { font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.deck .t { font-weight:700; margin-top:6px; line-height:1.25; }
+.deck .m { font-size:.8rem; color:var(--muted); margin-top:8px; }
+.row { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+
+/* controls */
+#controls { position:absolute; left:0; right:0; bottom:max(16px, env(safe-area-inset-bottom)); display:flex; justify-content:center; gap:10px; z-index:6; }
+#controls button { width:46px; height:46px; border-radius:50%; border:1px solid var(--border); background:rgba(28,28,30,.8); color:var(--fg); font-size:1rem; cursor:pointer; display:grid; place-items:center; }
+#controls button.muted { opacity:.45; text-decoration:line-through; }
+#controls button.wide { width:auto; padding:0 18px; border-radius:999px; font:600 .85rem 'Inter',sans-serif; }
+/* soundtrack picker + toast */
+#picker { position:absolute; left:50%; transform:translateX(-50%); bottom:calc(max(16px, env(safe-area-inset-bottom)) + 58px); z-index:7; display:grid; gap:4px; padding:8px; width:min(330px, calc(100% - 32px)); border-radius:20px; background:rgba(28,28,30,.95); border:1px solid var(--border); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+#picker .h { font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding:6px 12px 4px; }
+#picker button { display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:10px 14px; border-radius:14px; border:0; background:transparent; color:var(--fg); font:inherit; text-align:left; cursor:pointer; }
+#picker button b { font-weight:700; font-size:.95rem; }
+#picker button span { font-size:.78rem; color:var(--muted); }
+#picker button:hover { background:var(--faint); }
+#picker button.on { background:var(--fg); color:var(--bg); }
+#picker button.on span { color:rgba(0,0,0,.6); }
+#toast { position:absolute; top:calc(max(14px, env(safe-area-inset-top)) + 44px); left:50%; transform:translate(-50%,-8px); padding:9px 18px; border-radius:999px; background:var(--card); border:1px solid var(--border); font-weight:600; font-size:.9rem; white-space:nowrap; opacity:0; transition:opacity .25s, transform .25s; z-index:7; pointer-events:none; }
+#toast.show { opacity:1; transform:translate(-50%,0); }
+.linkbtn { background:none; border:0; padding:0; color:var(--fg); font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+#hint { position:absolute; bottom:calc(max(16px, env(safe-area-inset-bottom)) + 58px); width:100%; text-align:center; font-size:.78rem; color:var(--muted); z-index:6; pointer-events:none; }
+.hidden { display:none !important; }
+@media (max-width:640px) { .trio { grid-template-columns:1fr; gap:22px; } .bar { grid-template-columns:7em 1fr 2.6em; } #controls { gap:6px; } #controls button { width:42px; height:42px; } }
+</style>
+</head>
+<body>
+<div id="stage" aria-live="polite">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div id="bars"></div>
+  <div id="brand"><a href="index.html">3D Printing Weekly</a></div>
+  <div id="scenes"></div>
+  <div id="hint">Tap right for next, left for back · hold to pause · ← → space · M mutes · T changes music</div>
+  <div id="toast" role="status"></div>
+  <div id="picker" class="hidden" role="menu" aria-label="Soundtrack"></div>
+  <div id="controls">
+    <button id="prev" aria-label="Previous">◀</button>
+    <button id="play" aria-label="Pause">❚❚</button>
+    <button id="next" aria-label="Next">▶</button>
+    <button id="mute" aria-label="Mute music">♪</button>
+    <button id="track" aria-label="Choose soundtrack" aria-haspopup="true" aria-expanded="false" title="Soundtrack">♫</button>
+    <button id="skip" class="wide" aria-label="Skip to all decks">All decks</button>
+  </div>
+</div>
+<script src="recap-2026-data.js"></script>
+<script src="recap-2026-music.js"></script>
+<script src="gsap.min.js"></script>
+<script>
+(() => {
+  const R = window.RECAP_2026, T = R.totals;
+  const fmt = n => Number(n).toLocaleString('en-US');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const dateLong = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month:'long', day:'numeric' });
+  const first = R.decks[0], last = R.decks[R.decks.length - 1];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const corner = id => (R.corners.find(c => c.id === id) || { n: 0 }).n;
+  const pr = R.printers, br = R.brands;
+  const bambuPrusa = br.filter(b => b[0] === 'Prusa' || b[0] === 'Bambu');
+  const leader = bambuPrusa[0], runner = bambuPrusa[1];
+  const count = (n, cls = 'big') => `<div class="${cls} count" data-n="${n}">0</div>`;
+
+  // ---- scenes: [html, seconds]. 0 seconds = waits for the viewer.
+  const S = [];
+  S.push([`<div class="kicker">3D Printing Weekly</div>
+    <div class="big rise">2026</div>
+    <div class="mid rise" style="margin-top:14px">Our Year in Review</div>
+    <p class="small rise">Every number here is counted from the decks we actually showed. Nothing rounded up, nothing made up.</p>
+    <button class="btn rise" id="start">▶&nbsp; Play the year</button>
+    <p class="small rise">Soundtrack: <span id="trackName"></span> · <button class="linkbtn" id="trackLink">change</button></p>
+    <p class="small rise"><a href="recap-2026-print.html">Or slice it and print it →</a></p>`, 0]);
+  S.push([`<div class="kicker">It started on</div>
+    <div class="mid rise">Thursday, ${dateLong(first.date)}</div>
+    <p class="lede rise">Deck number one: “${esc(first.title)}”</p>
+    <p class="small rise">${first.topics} topics. ${first.slides} slides. We had no idea where it would go.</p>`, 6.5]);
+  S.push([`<div class="kicker">Thursdays we showed up</div>${count(T.decks)}
+    <p class="lede rise">weekly decks, from ${dateLong(first.date)} to tonight, ${dateLong(last.date)}.</p>
+    <p class="small rise">Tonight's is number ${T.decks}, and the last one of 2026.</p>`, 6]);
+  S.push([`<div class="kicker">Topics covered</div>${count(T.topics)}
+    <p class="lede rise">topics. Every one researched, fact-checked and talked through on a Thursday night.</p>`, 6]);
+  S.push([`<div class="kicker">Put on the big screen</div>
+    <div class="trio">
+      <div class="rise"><div class="n count" data-n="${T.slides}">0</div><div class="l">slides</div></div>
+      <div class="rise"><div class="n count" data-n="${T.bullets}">0</div><div class="l">bullet points</div></div>
+      <div class="rise"><div class="n count" data-n="${T.words}">0</div><div class="l">words</div></div>
+    </div>
+    <p class="lede rise">That's most of a novel, written one Thursday at a time.</p>`, 7]);
+  S.push([`<div class="kicker">Where we sent you</div>
+    <div class="trio">
+      <div class="rise"><div class="n count" data-n="${T.links}">0</div><div class="l">links</div></div>
+      <div class="rise"><div class="n count" data-n="${T.sites}">0</div><div class="l">different websites</div></div>
+      <div class="rise"><div class="n count" data-n="${T.videos}">0</div><div class="l">videos</div></div>
+    </div>
+    <div class="bars">${R.domains.slice(0, 5).map((d, i) => `<div class="bar ${i ? '' : 'lead'}"><span>${esc(d[0])}</span><div class="track"><div class="fill" data-w="${d[1] / R.domains[0][1]}"></div></div><span class="v">${d[1]}</span></div>`).join('')}</div>
+    <p class="small rise">Open source ran the show: GitHub alone got ${R.domains[0][1]} links.</p>`, 8]);
+  S.push([`<div class="kicker">Printers on our slides</div>
+    <div class="mid"><span class="count" data-n="${T.printers}">0</span> different printers</div>
+    <div class="wall">${pr.map(p => `<span class="chip" tabindex="0" style="font-size:${(0.78 + Math.min(p[1], 45) / 45 * 0.9).toFixed(2)}rem">${esc(p[0])}<span class="tip">${p[1]} mention${p[1] > 1 ? 's' : ''}</span></span>`).join('')}</div>
+    <p class="small rise">Hover or tap any printer to see how often it came up.</p>`, 9]);
+  S.push([`<div class="kicker">The brand battle</div>
+    <div class="mid rise">${esc(leader[0])} vs ${esc(runner[0])}</div>
+    <div class="bars">${br.slice(0, 6).map((b, i) => `<div class="bar ${i ? '' : 'lead'}"><span>${esc(b[0])}</span><div class="track"><div class="fill" data-w="${b[1] / br[0][1]}"></div></div><span class="v count" data-n="${b[1]}">0</span></div>`).join('')}</div>
+    <p class="lede rise">${esc(leader[0])} takes the year by ${leader[1] - runner[1]} mentions.</p>`, 8]);
+  S.push([`<div class="kicker">Most-mentioned printer of 2026</div>
+    <div class="mid rise">${esc(pr[0][0])}</div>
+    ${count(pr[0][1])}
+    <p class="lede rise">mentions. Runners-up: ${esc(pr[1][0])} (${pr[1][1]}) and ${esc(pr[2][0])} (${pr[2][1]}).</p>`, 7]);
+  S.push([`<div class="kicker">The year of the toolchanger</div>
+    <div class="mid rise">From one nozzle<br>to twelve</div>
+    <p class="lede rise">The INDX saga got ${R.indx} topics of its own. Snapmaker's U1 came up ${(pr.find(p => p[0] === 'Snapmaker U1') || [0, 0])[1]} times. And tonight, a U1 with 12 heads.</p>`, 7]);
+  S.push([`<div class="kicker">We kept watch</div>
+    ${count(R.ab2047)}
+    <p class="lede rise">topics on California's AB 2047, the printer-blocking bill, from the first vote to Newsom's signature on September 26. We'll keep watching.</p>`, 6]);
+  S.push([`<div class="kicker">The regulars</div>
+    <div class="tiles">
+      <div class="tile rise"><div class="n count" data-n="${corner('quick-tip')}">0</div><div class="l">Quick Tips</div></div>
+      <div class="tile rise"><div class="n count" data-n="${corner('builder-spotlight')}">0</div><div class="l">Builder Spotlights</div></div>
+      <div class="tile rise"><div class="n count" data-n="${corner('robotics-corner')}">0</div><div class="l">Robotics Corners</div></div>
+      <div class="tile rise"><div class="n count" data-n="${corner('ai-corner')}">0</div><div class="l">AI Corners</div></div>
+    </div>`, 7]);
+  if (T.hearts) S.push([`<div class="kicker">Your hearts</div>
+    <div class="mid"><span class="count" data-n="${T.hearts}">0</span> hearts in ${T.heartWeeks} weeks</div>
+    <p class="small rise">Every one read. They decided what we covered more of.</p>
+    <ul class="loves">${R.hearts.slice(0, 5).map(h => `<li class="rise"><span class="h">♥ ${h.n}</span><span>${esc(h.title)}</span><span class="w">${h.week.replace('2026-', '')}</span></li>`).join('')}</ul>`, 9]);
+  S.push([`<div class="kicker">Thank you</div>
+    <div class="mid rise">For every Thursday.</div>
+    <p class="lede rise">See you in 2027. First up: Secret Santa show and tell, Thursday, January 7.</p>
+    <div class="row rise"><button class="btn" id="replay">↺&nbsp; Watch again</button><button class="btn sec" id="toExplore">All ${T.decks} decks →</button><a class="btn sec" href="recap-2026-print.html">Print the year →</a></div>`, 0]);
+  S.push([`<div class="kicker">Every deck of 2026</div>
+    <div class="mid">Pick one and relive it</div>
+    <div class="timeline">${R.decks.slice().reverse().map(d => `<a class="deck" href="week.html?week=${d.week}"><div class="d">${dateLong(d.date)} · ${d.week.replace('2026-', '')}</div><div class="t">${esc(d.title)}</div><div class="m">${d.topics} topics · ${d.slides} slides</div></a>`).join('')}</div>
+    <div class="row" style="margin:28px 0 70px"><button class="btn sec" id="replay2">↺&nbsp; Watch the film again</button></div>`, 0]);
+
+  // ---- music lives in recap-2026-music.js (shared with recap-2026-print.html)
+  const Music = window.RecapMusic;
+
+  // ---- build DOM
+  const scenesEl = document.getElementById('scenes'), barsEl = document.getElementById('bars');
+  const els = S.map(([html], i) => {
+    const s = document.createElement('section'); s.className = 'scene'; s.innerHTML = html;
+    if (i === S.length - 1) s.id = 'explore';
+    scenesEl.appendChild(s); return s;
+  });
+  const film = S.length - 1;           // the explore grid is not part of the film's progress bars
+  const fills = S.slice(0, film).map(() => { const i = document.createElement('i'); const b = document.createElement('b'); i.appendChild(b); barsEl.appendChild(i); return b; });
+
+  let cur = -1, tl = null, clock = null, paused = false;
+  const playBtn = document.getElementById('play'), hint = document.getElementById('hint');
+
+  function enter(s) {
+    const t = gsap.timeline();
+    t.from(s.querySelectorAll('.kicker'), { y: 14, opacity: 0, duration: .5, ease: 'power2.out' })
+     .from(s.querySelectorAll('.big, .mid'), { y: 40, opacity: 0, scale: .96, duration: .8, ease: 'expo.out', stagger: .12 }, '-=.25')
+     .from(s.querySelectorAll('.rise:not(.big):not(.mid)'), { y: 24, opacity: 0, duration: .6, ease: 'power3.out', stagger: .12 }, '-=.45');
+    s.querySelectorAll('.count').forEach(el => {
+      const o = { v: 0 }, n = +el.dataset.n;
+      t.to(o, { v: n, duration: Math.min(2.4, .8 + n / 900), ease: 'power3.out', onUpdate: () => el.textContent = fmt(Math.round(o.v)) }, .35);
+    });
+    s.querySelectorAll('.fill').forEach((el, i) => t.to(el, { width: (el.dataset.w * 100) + '%', duration: 1.3, ease: 'power3.out' }, .5 + i * .1));
+    const chips = s.querySelectorAll('.chip');
+    if (chips.length) t.from(chips, { opacity: 0, scale: .4, y: 20, duration: .5, ease: 'back.out(2)', stagger: { each: .045, from: 'random' } }, .5);
+    if (reduce) t.progress(1);
+    return t;
+  }
+
+  function go(i) {
+    i = Math.max(0, Math.min(S.length - 1, i));
+    if (tl) tl.kill(); if (clock) clock.kill();
+    if (cur >= 0) els[cur].classList.remove('on');
+    cur = i; const s = els[i]; s.classList.add('on'); s.scrollTop = 0;
+    fills.forEach((b, k) => gsap.set(b, { scaleX: k < i ? 1 : 0 }));
+    document.getElementById('bars').classList.toggle('hidden', i === film);
+    hint.classList.toggle('hidden', i === 0 || i >= film - 1);
+    tl = enter(s);
+    if (i >= 1) Music.start();
+    if (i === film) Music.fade(Music.muted ? 0 : 0.35, 2);
+    const dur = S[i][1];
+    if (dur && i < film) {
+      clock = gsap.to(fills[i], { scaleX: 1, duration: dur, ease: 'none', onComplete: () => go(i + 1) });
+      if (paused) { clock.pause(); tl.pause(); }
+    } else if (i < film) gsap.set(fills[i], { scaleX: 1 });
+  }
+  function setPaused(p) {
+    paused = p; playBtn.textContent = p ? '▶' : '❚❚'; playBtn.setAttribute('aria-label', p ? 'Play' : 'Pause');
+    [clock, tl].forEach(x => x && (p ? x.pause() : x.resume()));
+  }
+  const next = () => go(cur + 1), prev = () => go(cur - 1);
+
+  document.getElementById('next').onclick = next;
+  document.getElementById('prev').onclick = prev;
+  document.getElementById('play').onclick = () => cur === 0 ? go(1) : setPaused(!paused);
+  document.getElementById('skip').onclick = () => go(film);
+  const muteBtn = document.getElementById('mute');
+  muteBtn.onclick = () => { const m = Music.toggle(); muteBtn.classList.toggle('muted', m); muteBtn.setAttribute('aria-label', m ? 'Play music' : 'Mute music'); };
+  // soundtrack picker: the ♫ button, the title-screen "change" link and the T key all switch tracks
+  const trackBtn = document.getElementById('track'), picker = document.getElementById('picker'), toast = document.getElementById('toast');
+  picker.innerHTML = '<div class="h">Soundtrack</div>' + Music.tracks.map((t, i) => `<button role="menuitemradio" data-i="${i}"><b>${esc(t.name)}</b><span>${esc(t.note)}</span></button>`).join('');
+  let toastT = null;
+  function syncTrack() {
+    const name = Music.tracks[Music.track].name;
+    picker.querySelectorAll('button').forEach((b, i) => { b.classList.toggle('on', i === Music.track); b.setAttribute('aria-checked', i === Music.track); });
+    document.getElementById('trackName').textContent = name; trackBtn.title = 'Soundtrack: ' + name;
+  }
+  function openPicker(o) { picker.classList.toggle('hidden', !o); trackBtn.setAttribute('aria-expanded', o); }
+  function pickTrack(i) {
+    Music.setTrack(i); Music.start(cur === film ? 0.35 : 0.9); syncTrack(); openPicker(false);
+    toast.textContent = '♫  ' + Music.tracks[Music.track].name; toast.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+  trackBtn.onclick = () => openPicker(picker.classList.contains('hidden'));
+  picker.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) pickTrack(+b.dataset.i); });
+  syncTrack();
+  document.addEventListener('click', e => {
+    const id = e.target.closest('button') && e.target.closest('button').id;
+    if (id === 'trackLink') openPicker(picker.classList.contains('hidden'));
+    else if (!e.target.closest('#picker, #track')) openPicker(false);
+    if (id === 'start') go(1);
+    if (id === 'replay' || id === 'replay2') { setPaused(false); go(1); }
+    if (id === 'toExplore') go(film);
+  });
+
+  // tap left/right, hold to pause (ignored on buttons, links, chips and the explore grid)
+  let downAt = 0, holdTimer = null, held = false;
+  const stage = document.getElementById('stage');
+  const interactive = t => t.closest('button, a, .chip, #controls, #picker') || cur === film || cur === 0;
+  stage.addEventListener('pointerdown', e => {
+    if (interactive(e.target)) return;
+    downAt = Date.now(); held = false;
+    holdTimer = setTimeout(() => { held = true; if (!paused) { setPaused(true); stage.dataset.holdPause = '1'; } }, 220);
+  });
+  stage.addEventListener('pointerup', e => {
+    clearTimeout(holdTimer);
+    if (interactive(e.target) || !downAt) return;
+    downAt = 0;
+    if (held) { if (stage.dataset.holdPause) { delete stage.dataset.holdPause; setPaused(false); } return; }
+    (e.clientX < innerWidth * 0.33) ? prev() : next();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') next();
+    else if (e.key === 'ArrowLeft') prev();
+    else if (e.key === ' ' && !e.target.closest('button, a')) { e.preventDefault(); cur === 0 ? go(1) : setPaused(!paused); }
+    else if (e.key === 'Escape') picker.classList.contains('hidden') ? go(film) : openPicker(false);
+    else if (e.key === 'm' || e.key === 'M') muteBtn.click();
+    else if (e.key === 't' || e.key === 'T') pickTrack(Music.track + 1);
+  });
+
+  // background: slow monochrome "filament" lines drifting upward, like layers going down
+  const cv = document.getElementById('bg'), cx = cv.getContext('2d');
+  let W, H, lines = [];
+  function size() {
+    const dpr = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
+    lines = Array.from({ length: 26 }, () => ({ y: Math.random() * H, s: (0.15 + Math.random() * 0.5) * dpr, a: 0.03 + Math.random() * 0.09, w: (0.5 + Math.random() * 1.5) * dpr, p: Math.random() * 6.28 }));
+  }
+  function draw(t) {
+    cx.clearRect(0, 0, W, H);
+    for (const l of lines) {
+      l.y -= reduce ? 0 : l.s; if (l.y < -10) l.y = H + 10;
+      cx.strokeStyle = `rgba(255,255,255,${l.a})`; cx.lineWidth = l.w; cx.beginPath();
+      for (let x = 0; x <= W; x += 24) { const y = l.y + Math.sin(x / 180 + l.p + t / 2400) * 6; x ? cx.lineTo(x, y) : cx.moveTo(x, y); }
+      cx.stroke();
+    }
+    requestAnimationFrame(draw);
+  }
+  addEventListener('resize', size); size(); requestAnimationFrame(draw);
+
+  go(location.hash === '#decks' ? film : 0);
+})();
+</script>
+</body>
+</html>
